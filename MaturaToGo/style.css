@@ -1,0 +1,66 @@
+
+
+h1,h2{
+    text-align: center;
+    color: #16a34a;
+}
+
+body{
+    font-family: 'DM Sans',sans-serif;
+    font-weight:400;
+}
+
+main{
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 25px;
+    padding-right: 25px;
+}
+button {
+    background-color: #16a34a;   /* dein Grün als Hintergrund */
+    color: #ffffff;              /* weiße Schrift (Kontrast zum Grün) */
+    font-family: inherit;        /* die Seiten-Schrift erben (DM Sans!) */
+    padding: 12px 24px;          /* Polster innen: oben/unten 12, links/rechts 24 */
+    border: none;                /* den hässlichen Standard-Rahmen weg */
+    border-radius: 8px;          /* abgerundete Ecken */
+    cursor: pointer;             /* Mauszeiger wird zur Hand beim Drüberfahren */
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0d9488;   /* wird zum Teal, wenn Maus drüber */
+}
+
+
+.btn {
+    width: 50%;
+    max-width: 200px;
+    background-color: #16a34a;
+    color: #ffffff;
+    font-family: inherit;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;      /* wichtig bei Links! siehe unten */
+    display: inline-block;      /* wichtig bei Links! siehe unten */
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #0d9488;
+}
+
+.button-bereich {
+    text-align: center;
+}
+
+.zentriert {
+    text-align: center;
+}
+
+.logo {
+    display: block;
+   
+    text-align: left;
+    width: 15%;
+}

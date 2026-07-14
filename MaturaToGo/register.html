@@ -1,7 +1,42 @@
-<html>
+<!DOCTYPE html> <!-- ist einfach immer --->
+<html lang="de">
+    
+    <head>
+     <meta charset="UTF-8"> <!--für Umlaute und Sonderzeichen   -->
+     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--für die Handydarstellung-->
+     <title>MaturaToGo</title>
+     <link rel="stylesheet" href="style.css"> <!--Verknüpfung mit der CSS-Datei-->
+     </head>
+
     <body>
          <main>
-         <a href="start_page.html">Bestätigen</a>
+            <h1>Registrieren</h1>
+            <br><br>
+            <form action="" method="post">
+                <label for="username">Benutzername:</label>
+                <input 
+                    required 
+                    type="text" 
+                    id="username" 
+                    name="username"
+                    ><br><br>
+                <label for="email">E-Mail:</label>
+                <input 
+                    required 
+                    type="email" 
+                    id="email" 
+                    name="email"
+                    placeholder="example@email.com" 
+                    ><br><br>
+                <label for="password">Passwort:</label>
+                <input 
+                    required 
+                    type="password" 
+                    id="password" 
+                    name="password"
+                    ><br><br>
+                <button type="submit">Registrieren</button >
+            </form>
          </main>
     </body>
 </html>
