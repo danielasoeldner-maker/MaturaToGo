@@ -1,0 +1,207 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h1,h2{
+    text-align: center;
+    color: #16a34a;
+    margin: 0rem;
+    position: relative;
+}
+
+p{
+    margin: 0rem;
+    padding:0%;
+    /*text-align: justify;  Würde den Text ziehen damit es ein Block ist*/ 
+   
+}
+
+body{
+    font-family: 'DM Sans',sans-serif;
+    font-weight:400;
+    font-size: x-large;
+    margin: 0;
+    
+}
+
+header{
+    background-color: #f3f4f6;
+    display: flex;
+    gap: 0rem;
+    margin:0 0 4rem 0;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav{
+    flex-grow: 1;
+}
+
+nav ul{
+    display: flex;
+    flex-direction: row;     /*Default: row, kann weggelassen werden*/
+    flex-wrap: nowrap;          /*default: nowrap, kann weggelassen werden*/
+    justify-content: space-evenly;  /*Platz zwischen den Elementen*/
+    list-style-type: none;   /*Aufzählungszeichen weg*/
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;      /* Unterstreichung weg */
+    color: #1a1a1a;             /* dein Schwarz statt Link-Blau */
+    font-weight: 800;
+    padding: 10px 15px;          /* Polster innen: oben/unten 10, links/rechts 15 */
+    transition: color 0.2s;
+}
+
+nav ul li a:hover {
+    color: #16a34a;             /* wird grün beim Drüberfahren */
+}
+
+nav ul li a.activ {
+    background-color: #ffffff;    /* weiß hinterlegt */
+    border-radius: 6px;
+}
+
+main{
+    max-width: 1500px;
+    margin: 0 auto; /* zentriert den Inhalt */
+    padding-left: 4rem;
+    padding-right: 4rem;
+  
+}
+button {
+    background-color: #16a34a;   /* dein Grün als Hintergrund */
+    color: #ffffff;              /* weiße Schrift (Kontrast zum Grün) */
+    font-family: inherit;        /* die Seiten-Schrift erben (DM Sans!) */
+    padding: 12px 24px;          /* Polster innen: oben/unten 12, links/rechts 24 */
+    border: none;                /* den hässlichen Standard-Rahmen weg */
+    border-radius: 8px;          /* abgerundete Ecken */
+    cursor: pointer;             /* Mauszeiger wird zur Hand beim Drüberfahren */
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0d9488;   /* wird zum Teal, wenn Maus drüber */
+}
+
+
+.btn {
+    width: 100%;
+    max-width: 250px;
+    background-color: #16a34a;
+    color: #ffffff;
+    font-family: inherit;
+    padding: 2px 4px;
+    border-radius: 8px;
+    text-decoration: none;      /* wichtig bei Links! siehe unten */
+    display: inline-block;      /* wichtig bei Links! siehe unten */
+    transition: background-color 0.2s;
+    margin: 1rem;
+}
+
+.btn:hover {
+    background-color: #0d9488;
+}
+
+.button-bereich {
+    text-align: center;
+
+}
+
+
+
+.logo {
+    display: block;
+  width: 100px;
+  height: auto;
+    text-align: left;
+    
+}
+
+.modus-zeile{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+
+}
+
+.modus-text {
+    margin-right: 0px;
+      max-width: 60ch;
+}
+
+.dropdown {
+    position: relative;          /* Bezugspunkt für das Untermenü */
+}
+
+.dropdown-inhalt {
+    display: none;               /* standardmäßig versteckt */
+    position: absolute;          /* schwebt unter dem Link */
+    top: 100%;                   /* direkt unter "Lernmodus" */
+    left: 50%;
+    transform: translateX(-50%); /* zentriert unter dem Link */
+    background-color: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    flex-direction: column;      /* Einträge untereinander */
+    min-width: 140px;
+    padding: 0.5rem 0;
+    opacity:0.7;
+
+}
+
+.dropdown:hover .dropdown-inhalt {
+    display: flex;               /* beim Drüberfahren sichtbar */
+}
+
+
+.left{
+    text-align: left;
+  
+}
+
+.zentriert {
+    text-align: center;
+}
+
+footer {
+    background-color: #f3f4f6;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Media Queries für responsive Design */
+
+@media (max-width: 700px) {
+  nav ul li a {
+    font-size: 1rem;
+    padding: 5px 8px;
+  }
+  body{
+    font-size: large;
+  }
+
+  .logo {
+    width: 60px;
+  }
+
+  main{
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .dropdown:hover .dropdown-inhalt {
+        display: none;      /* auch beim "Hover" verstecken */
+    }
+}
