@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- ist einfach immer --->
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <!--für Umlaute und Sonderzeichen   -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--für die Handydarstellung-->
+    <title>MaturaToGo</title>
+    <link rel="stylesheet" href="style.css" />
+    <!--Verknüpfung mit der CSS-Datei-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <header>
+      <img src="images/MaturaToGoLogo.png" alt="MaturaToGo Logo" class="logo" />
+      <nav>
+        <ul>
+    <li><a href="{{ url_for('startseite') }}">Start</a></li>
+    <li class="dropdown">
+        <a href="{{ url_for('lernmodus') }}">Lernmodus</a>
+        <ul class="dropdown-inhalt">
+            <li><a href="{{ url_for('basicmodus') }}">Basics</a></li>
+            <li><a href="{{ url_for('maturamodus') }}">Matura</a></li>
+        </ul>
+    </li>
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li><a href="{{ url_for('register') }}">Registrieren</a></li>
+</ul>
+      </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+     <footer>
+       <p>&copy; 2026 MaturaToGo.</p>
+        <address>Kontakt: maturatogo@gmail.com</address>
+     </footer>
+  </body>
+</html>
