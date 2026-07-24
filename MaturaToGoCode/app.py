@@ -63,17 +63,17 @@ class Aufgabe(db.Model):
         return f"Aufgabe({self.id})"
 
 
-class Antwort(db.Model):
+class Beantwortet(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
-    aufgabe_id = db.Column(db.Integer, db.ForeignKey('aufgabe.id'), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)       # ← Linie zu user
+    aufgabe_id = db.Column(db.Integer, db.ForeignKey('aufgabe.id'), nullable=False) # ← Linie zu Aufgabe
     war_richtig = db.Column(db.Boolean, nullable=False)
-    zeitpunkt = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)   # ohne Klammern!
-    user = db.relationship('User', backref='antworten')
-    aufgabe = db.relationship('Aufgabe', backref='antworten')
+    zeitpunkt = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    user = db.relationship('User', backref='beantwortungen')
+    aufgabe = db.relationship('Aufgabe', backref='beantwortungen')
 
     def __repr__(self):
-        return f"Antwort(user={self.user_id}, aufgabe={self.aufgabe_id}, richtig={self.war_richtig})"
+        return f"Beantwortet(user={self.user_id}, aufgabe={self.aufgabe_id}, richtig={self.war_richtig})"
 
 
 class BereichsStatus(db.Model):

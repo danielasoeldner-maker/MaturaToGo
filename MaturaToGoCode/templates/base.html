@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--für die Handydarstellung-->
     <title>MaturaToGo</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
     <!--Verknüpfung mit der CSS-Datei-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
   </head>
   <body>
     <header>
-      <img src="images/MaturaToGoLogo.png" alt="MaturaToGo Logo" class="logo" />
+      <img src="{{ url_for('static', filename='images/MaturaToGoLogo.png') }}" alt="MaturaToGo Logo" class="logo" />
       <nav>
         <ul>
     <li><a href="{{ url_for('startseite') }}">Start</a></li>
