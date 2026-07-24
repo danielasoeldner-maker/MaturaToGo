@@ -128,3 +128,9 @@ def basicmodus():
 @app.route("/maturamodus")
 def maturamodus():
     return render_template("maturamodus.html")
+
+
+@app.route("/ebasicmodus")
+def ebasicmodus():
+    aufgabe = Aufgabe.query.first()
+    return render_template("eingeloggt/ebasicmodus.html", aufgabe=aufgabe)
