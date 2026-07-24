@@ -1,26 +1,129 @@
-from flask import Flask, render_template, url_for
+from flask import Flask, render_template, url_for, request
+from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime
 
 app = Flask(__name__)
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///maturatogo.db'
+db = SQLAlchemy(app)
+
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(50), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    avatar = db.Column(db.String(20), nullable=False, default='default.jpg')
+    password_hash = db.Column(db.String(200), nullable=False)
+    punkte = db.Column(db.Integer, default=0)
+
+    def __repr__(self):
+        return f"User('{self.username}')"
+
+
+class Bereich(db.Model):
+    name = db.Column(db.String(10), primary_key=True)          # "AG", "FA", "AN", "WS"
+    beschreibung = db.Column(db.Text, nullable=False)
+    examen_anzahl = db.Column(db.Integer, nullable=False)
+    examen_grenze = db.Column(db.Integer, nullable=False)
+    grundkompetenzen = db.relationship('Grundkompetenz', backref='bereich')
+
+    def __repr__(self):
+        return f"Bereich('{self.name}')"
+
+
+class Grundkompetenz(db.Model):
+    code = db.Column(db.String(10), primary_key=True)          # "AG 1.1"
+    bereich_name = db.Column(db.String(10), db.ForeignKey('bereich.name'), nullable=False)
+    beschreibung = db.Column(db.Text, nullable=False)
+    erklaerung = db.Column(db.Text, nullable=False)            # die ~2 Seiten Lehrtext
+    reihenfolge = db.Column(db.Integer, nullable=False)
+
+    def __repr__(self):
+        return f"Grundkompetenz('{self.code}')"
+
+
+# Zwischentabelle für m:n — eine Zeile = "Aufgabe X prüft Grundkompetenz Y"
+aufgabe_gk = db.Table(
+    'aufgabe_gk',
+    db.Column('aufgabe_id', db.Integer, db.ForeignKey('aufgabe.id'), primary_key=True),
+    db.Column('gk_code', db.String(10), db.ForeignKey('grundkompetenz.code'), primary_key=True),
+)
+
+
+class Aufgabe(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    aufgabenstellung = db.Column(db.Text, nullable=False)
+    loesung = db.Column(db.Text, nullable=False)
+    loesungsweg = db.Column(db.Text, nullable=True)
+    optionen = db.Column(db.Text, nullable=True)               # vorerst als JSON-Text
+    ist_basics = db.Column(db.Boolean, default=False)
+    grundkompetenzen = db.relationship('Grundkompetenz', secondary=aufgabe_gk, backref='aufgaben')
+
+    def __repr__(self):
+        return f"Aufgabe({self.id})"
+
+
+class Antwort(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    aufgabe_id = db.Column(db.Integer, db.ForeignKey('aufgabe.id'), nullable=False)
+    war_richtig = db.Column(db.Boolean, nullable=False)
+    zeitpunkt = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)   # ohne Klammern!
+    user = db.relationship('User', backref='antworten')
+    aufgabe = db.relationship('Aufgabe', backref='antworten')
+
+    def __repr__(self):
+        return f"Antwort(user={self.user_id}, aufgabe={self.aufgabe_id}, richtig={self.war_richtig})"
+
+
+class BereichsStatus(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    bereich_name = db.Column(db.String(10), db.ForeignKey('bereich.name'), nullable=False)
+    badge = db.Column(db.Boolean, nullable=False, default=False)   # Examen bestanden = Auszeichnung
+    __table_args__ = (db.UniqueConstraint('user_id', 'bereich_name'),)
+
+    def __repr__(self):
+        return f"BereichsStatus(user={self.user_id}, bereich='{self.bereich_name}', badge={self.badge})"
+
+
+with app.app_context():
+    db.create_all()
+
 
 @app.route("/")
 def startseite():
     return render_template("index.html")
 
-@app.route("/login")
+
+@app.route("/login", methods=["GET", "POST"])
 def login():
+    if request.method == "POST":
+        benutzername = request.form["username"]
+        passwort = request.form["password"]
+        print(benutzername, passwort)      # erscheint in deinem Terminal
     return render_template("login.html")
 
-@app.route("/register")
+
+@app.route("/register", methods=["GET", "POST"])
 def register():
+    if request.method == "POST":
+        benutzername = request.form["username"]
+        email = request.form["email"]
+        passwort = request.form["password"]
+        print(benutzername, email, passwort)
     return render_template("register.html")
+
 
 @app.route("/lernmodus")
 def lernmodus():
     return render_template("lernmodus.html")
 
+
 @app.route("/basicmodus")
 def basicmodus():
     return render_template("basicmodus.html")
+
 
 @app.route("/maturamodus")
 def maturamodus():
