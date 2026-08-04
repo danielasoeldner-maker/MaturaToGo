@@ -1,16 +1,19 @@
-from flask import Flask, render_template, url_for, request, flash
+from flask import Flask, render_template, url_for, request, flash, redirect
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
-from datetime import datetime
+from flask_login import LoginManager, UserMixin, login_user, logout_user, current_user, login_required
+from datetime import datetime, timedelta
 
 app = Flask(__name__)
 
+app.config['REMEMBER_COOKIE_DURATION'] = timedelta(days=30)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///maturatogo.db'
-app.config['SECRET_KEY'] = 'mein-geheimer-schluessel-123'    
+app.config['SECRET_KEY'] = '65hevhFgz657hfvgfhv'  # Für Flash-Meldungen und Sessions
 db = SQLAlchemy(app)
+login_manager = LoginManager(app)
 
 
-class User(db.Model):
+class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(50), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
@@ -109,8 +112,10 @@ def login():
 
         # 2. Prüfen: Gibt es ihn UND stimmt das Passwort?
         if user and check_password_hash(user.password_hash, passwort):
-            flash("Login erfolgreich!", "success")
-            # später: einloggen + weiterleiten
+            remember = "remember" in request.form    
+            login_user(user, remember=remember) 
+            return redirect(url_for("estart"))  # Nach dem Login zur Startseite für eingeloggte User
+        
         else:
             flash("Falscher Name oder Passwort", "error")
 
@@ -160,6 +165,27 @@ def maturamodus():
 
 
 @app.route("/ebasicmodus")
+@login_required
 def ebasicmodus():
     aufgabe = Aufgabe.query.first()
     return render_template("eingeloggt/ebasicmodus.html", aufgabe=aufgabe)
+
+@app.route("/ematuramodus")
+@login_required
+def ematuramodus():
+    aufgabe = Aufgabe.query.first()
+    return render_template("eingeloggt/ematuramodus.html", aufgabe=aufgabe)
+
+@app.route("/logout")
+def logout():
+    logout_user()
+    return redirect(url_for("startseite"))
+
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
+
+@app.route("/estart")
+@login_required
+def estart():
+    return render_template("eingeloggt/estart.html")

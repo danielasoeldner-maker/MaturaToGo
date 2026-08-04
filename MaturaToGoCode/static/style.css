@@ -215,3 +215,9 @@ footer {
     border-radius: 6px;
     max-width: 400px;
 }
+
+.hellomessage {
+    font-weight: bold;
+    color: #16a34a; /* Grün */
+    margin-right: 1rem;
+}
