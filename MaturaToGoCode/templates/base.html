@@ -35,6 +35,15 @@
       </nav>
     </header>
 
+    {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <p class="flash-meldung">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<br><br>
+
     {% block content %}{% endblock %}
 
      <footer>
@@ -42,4 +51,4 @@
         <address>Kontakt: maturatogo@gmail.com</address>
      </footer>
   </body>
-</html>
+</html

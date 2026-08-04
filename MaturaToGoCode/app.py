@@ -1,10 +1,12 @@
-from flask import Flask, render_template, url_for, request
+from flask import Flask, render_template, url_for, request, flash
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
 
 app = Flask(__name__)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///maturatogo.db'
+app.config['SECRET_KEY'] = 'mein-geheimer-schluessel-123'    
 db = SQLAlchemy(app)
 
 
@@ -101,7 +103,17 @@ def login():
     if request.method == "POST":
         benutzername = request.form["username"]
         passwort = request.form["password"]
-        print(benutzername, passwort)      # erscheint in deinem Terminal
+
+        # 1. User in der Datenbank suchen
+        user = User.query.filter_by(username=benutzername).first()
+
+        # 2. Prüfen: Gibt es ihn UND stimmt das Passwort?
+        if user and check_password_hash(user.password_hash, passwort):
+            flash("Login erfolgreich!", "success")
+            # später: einloggen + weiterleiten
+        else:
+            flash("Falscher Name oder Passwort", "error")
+
     return render_template("login.html")
 
 
@@ -111,7 +123,24 @@ def register():
         benutzername = request.form["username"]
         email = request.form["email"]
         passwort = request.form["password"]
-        print(benutzername, email, passwort)
+        
+        if User.query.filter_by(username=benutzername).first():      
+         flash("Benutzername ist bereits vergeben.")               
+         return render_template("register.html")    
+     
+     
+        if User.query.filter_by(email=email).first():          
+         flash("E-Mail ist bereits registriert.")            
+         return render_template("register.html")            
+
+
+
+        passwort_hash = generate_password_hash(passwort, method="pbkdf2")
+
+        neuer_user = User(username=benutzername, email=email, password_hash=passwort_hash)
+        db.session.add(neuer_user)
+        db.session.commit()
+        flash("Registrierung erfolgreich!", "success")
     return render_template("register.html")
 
 

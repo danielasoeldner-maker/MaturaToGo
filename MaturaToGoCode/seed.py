@@ -1,8 +1,10 @@
+
 from app import app, db, Bereich, Grundkompetenz, Aufgabe
 
 with app.app_context():
 
-    db.drop_all()
+
+    db.drop_all() #sobald echte nutzer da sind, muss das weg, sonst werden alle daten gelöscht
     db.create_all()
 
     ag = Bereich(name="AG", beschreibung="Algebra und Geometrie",
