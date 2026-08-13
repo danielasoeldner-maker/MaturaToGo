@@ -1,4 +1,5 @@
 import json
+import random
 
 from flask import Flask, render_template, url_for, request, flash, redirect, jsonify
 from flask_sqlalchemy import SQLAlchemy
@@ -6,6 +7,15 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import LoginManager, UserMixin, login_user, logout_user, current_user, login_required
 from datetime import datetime, timedelta
 from sqlalchemy import func
+
+ANWEISUNGEN = {
+    "mc_1ausN":       "Wähle die richtige Antwort.",
+    "mc_2aus5":       "Wähle die beiden richtigen Antworten.",
+    "zahleneingabe":  "Gib das Ergebnis ein.",
+    "lueckentext":    "Wähle für jede Lücke die passende Option.",
+    "zuordnung":      "Ordne jeder Aussage die passende Antwort zu.",
+    "selbstkontrolle":"Löse die Aufgabe und vergleiche mit der Musterlösung.",
+}
 
 app = Flask(__name__)
 
@@ -60,12 +70,14 @@ aufgabe_gk = db.Table(
 
 class Aufgabe(db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    typ = db.Column(db.String(20), nullable=False, default="mc_1ausN")
     aufgabenstellung = db.Column(db.Text, nullable=False)
     loesung = db.Column(db.Text, nullable=False)
     loesungsweg = db.Column(db.Text, nullable=True)
     optionen = db.Column(db.Text, nullable=True)               # vorerst als JSON-Text
     ist_basics = db.Column(db.Boolean, default=False)
     grundkompetenzen = db.relationship('Grundkompetenz', secondary=aufgabe_gk, backref='aufgaben')
+    kennung = db.Column(db.String(30), unique=True, nullable=False)
 
     def __repr__(self):
         return f"Aufgabe({self.id})"
@@ -203,8 +215,14 @@ def ebasicmodus():
 @app.route("/ematuramodus")
 @login_required
 def ematuramodus():
-    aufgabe = Aufgabe.query.first()
+    alle_aufgaben = Aufgabe.query.all()
+    if not alle_aufgaben:
+        flash("Momentan sind keine Aufgaben verfügbar.")
+        return redirect(url_for("estart"))
+
+    aufgabe = random.choice(alle_aufgaben)
     optionen = json.loads(aufgabe.optionen)
+    random.shuffle(optionen)   
     return render_template("eingeloggt/ematuramodus.html", aufgabe=aufgabe, optionen=optionen)
 
 @app.route("/logout")
@@ -237,18 +255,19 @@ def ematurastart():
 def antwort_speichern():
     daten = request.get_json()
     aufgabe_id = daten["aufgabe_id"]
-    gewaehlte_antwort = daten["antwort"]
-
-    aufgabe = Aufgabe.query.get(aufgabe_id)
-    war_richtig = (gewaehlte_antwort == aufgabe.loesung)
+    war_richtig = daten["war_richtig"]
 
     neue_antwort = Beantwortet(
         user_id=current_user.id,
-        aufgabe_id=aufgabe.id,
+        aufgabe_id=aufgabe_id,
         war_richtig=war_richtig
     )
     db.session.add(neue_antwort)
     db.session.commit()
 
     return jsonify({"war_richtig": war_richtig})
+
+@app.context_processor
+def anweisungen_bereitstellen():
+    return {"anweisungen": ANWEISUNGEN}
 

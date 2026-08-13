@@ -336,15 +336,484 @@ with app.app_context():
 
 
 
-    aufg1 = Aufgabe(
-            aufgabenstellung="Welche der folgenden Zahlen ist eine irrationale Zahl?",
-            optionen='["3/4", "Wurzel aus 2", "0,5", "-7"]',
-            loesung="Wurzel aus 2",
-            loesungsweg="Platzhalter - Lösungsweg folgt",
-            ist_basics=True,
-            grundkompetenzen=[ag_1_1]
-        )
-    db.session.add(aufg1)
+    # ---------------------------------------------------------------
+    # AG 1.1 / Maturamodus
+    # ---------------------------------------------------------------
+
+    ag_1_1_m1 = Aufgabe(
+        kennung="ag_1_1_m1",
+        typ="mc_1ausN",
+        aufgabenstellung="Welche der folgenden Zahlen ist eine irrationale Zahl?",
+        optionen=r'["\\(\\frac{3}{4}\\)", "\\(\\sqrt{2}\\)", "\\(0{,}5\\)", "\\(-7\\)", "\\(\\sqrt{9}\\)"]',
+        loesung=r"\(\sqrt{2}\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m1)
+
+    ag_1_1_m2 = Aufgabe(
+        kennung="ag_1_1_m2",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Für zwei ganze Zahlen \(a\) und \(b\) gilt: \(a < 0\) und \(b = -3 \cdot a\). Welcher der nachstehenden Ausdrücke ergibt in jedem Fall eine natürliche Zahl?",
+        optionen=r'["\\(a + b\\)", "\\(a - b\\)", "\\(a \\cdot b\\)", "\\(\\frac{a}{b}\\)", "\\(\\frac{b}{a}\\)"]',
+        loesung=r"\(a + b\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m2)
+
+    ag_1_1_m3 = Aufgabe(
+        kennung="ag_1_1_m3",
+        typ="mc_1ausN",
+        aufgabenstellung="Gegeben sind sechs Aussagen zu Zahlen und Zahlenmengen. Kreuzen Sie die zutreffende Aussage an.",
+        optionen=r'["\\(\\sqrt{16}\\) ist eine irrationale Zahl.", "\\(\\frac{-8}{4}\\) ist eine ganze Zahl.", "Jede reelle Zahl ist auch eine rationale Zahl.", "Die Zahl \\(0{,}25\\) liegt in \\(\\mathbb{R}\\), aber nicht in \\(\\mathbb{Q}\\).", "Die Zahl \\(\\pi\\) liegt in \\(\\mathbb{Q}\\).", "Es gibt keine Zahlenmenge, die \\(\\mathbb{R}\\) umfasst."]',
+        loesung=r"\(\frac{-8}{4}\) ist eine ganze Zahl.",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m3)
+
+    ag_1_1_m4 = Aufgabe(
+        kennung="ag_1_1_m4",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben sind die Mengen \(A = \{x \in \mathbb{N} \mid 3 < x < 8\}\) und \(B = \{x \in \mathbb{Q} \mid 3 < x < 8\}\). Kreuzen Sie die zutreffende Aussage an.",
+        optionen=r'["\\(A\\) ist eine Teilmenge von \\(B\\).", "\\(B\\) ist eine Teilmenge von \\(A\\).", "Die Mengen \\(A\\) und \\(B\\) enthalten gleich viele Zahlen.", "Die Menge \\(A\\) enthält unendlich viele Zahlen.", "Die Menge \\(B\\) enthält genau vier Zahlen."]',
+        loesung=r"\(A\) ist eine Teilmenge von \(B\).",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m4)
+
+    ag_1_1_m5 = Aufgabe(
+        kennung="ag_1_1_m5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Für zwei natürliche Zahlen \(a\) und \(b\) gilt: \(b > a\). Welche Aussage über die Differenz \(a - b\) trifft in jedem Fall zu?",
+        optionen=r'["\\(a - b\\) ist eine natürliche Zahl.", "\\(a - b\\) ist eine ganze Zahl, aber keine natürliche Zahl.", "\\(a - b\\) ist eine rationale Zahl, aber keine ganze Zahl.", "\\(a - b\\) ist eine irrationale Zahl.", "\\(a - b\\) ist keine reelle Zahl."]',
+        loesung=r"\(a - b\) ist eine ganze Zahl, aber keine natürliche Zahl.",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m5)
+    
+    # --- AG 1.1 | mc_2aus5 ----------------------------------------
+
+    ag_1_1_m6 = Aufgabe(
+        kennung="ag_1_1_m6",
+        typ="mc_2aus5",
+        aufgabenstellung="Kreuzen Sie die beiden irrationalen Zahlen an.",
+        optionen=r'["\\(\\sqrt{5}\\)", "\\(\\frac{7}{2}\\)", "\\(\\pi\\)", "\\(-3\\)", "\\(\\sqrt{36}\\)"]',
+        loesung=r'["\\(\\sqrt{5}\\)", "\\(\\pi\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m6)
+
+    ag_1_1_m7 = Aufgabe(
+        kennung="ag_1_1_m7",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für zwei ganze Zahlen \(a\) und \(b\) gilt: \(a < 0 < b\). Kreuzen Sie die beiden Aussagen an, die in jedem Fall zutreffen.",
+        optionen=r'["\\(a + b \\in \\mathbb{Z}\\)", "\\(a \\cdot b \\in \\mathbb{N}\\)", "\\(a - b \\in \\mathbb{N}\\)", "\\(\\frac{a}{b} \\in \\mathbb{Z}\\)", "\\(\\frac{a}{b} \\in \\mathbb{Q}\\)"]',
+        loesung=r'["\\(a + b \\in \\mathbb{Z}\\)", "\\(\\frac{a}{b} \\in \\mathbb{Q}\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m7)
+
+
+
+# ---------------------------------------------------------------
+    # AG 1.2 | Maturamodus
+    # ---------------------------------------------------------------
+
+    ag_1_2_m1 = Aufgabe(
+        kennung="ag_1_2_m1",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist der Term \(\frac{x + 2}{x - 5}\). Kreuzen Sie die größtmögliche Definitionsmenge dieses Terms in \(\mathbb{R}\) an.",
+        optionen=r'["\\(\\mathbb{R} \\setminus \\{5\\}\\)", "\\(\\mathbb{R} \\setminus \\{-5\\}\\)", "\\(\\mathbb{R} \\setminus \\{-2\\}\\)", "\\(\\mathbb{R} \\setminus \\{-2; 5\\}\\)", "\\(\\mathbb{R}\\)"]',
+        loesung=r"\(\mathbb{R} \setminus \{5\}\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m1)
+
+    ag_1_2_m2 = Aufgabe(
+        kennung="ag_1_2_m2",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist der Term \(\sqrt{x - 3}\). Kreuzen Sie die größtmögliche Definitionsmenge dieses Terms in \(\mathbb{R}\) an.",
+        optionen=r'["\\([3; +\\infty[\\)", "\\(]3; +\\infty[\\)", "\\(]-\\infty; 3]\\)", "\\(\\mathbb{R} \\setminus \\{3\\}\\)", "\\(\\mathbb{R}\\)"]',
+        loesung=r"\([3; +\infty[\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m2)
+
+    ag_1_2_m3 = Aufgabe(
+        kennung="ag_1_2_m3",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Welche der nachstehenden Gleichungen in \(x\) hat keine Lösung in \(\mathbb{R}\)?",
+        optionen=r'["\\(x^2 = 7\\)", "\\(x^2 + 4 = 0\\)", "\\(x^2 - 4 = 0\\)", "\\(x^3 = -8\\)", "\\(2 \\cdot x = 0\\)"]',
+        loesung=r"\(x^2 + 4 = 0\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m3)
+
+    ag_1_2_m4 = Aufgabe(
+        kennung="ag_1_2_m4",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(x^2 = 5 \cdot x\). Welche der nachstehenden Umformungen ist keine Äquivalenzumformung?",
+        optionen=r'["Division beider Seiten durch \\(x\\)", "Subtraktion von \\(5 \\cdot x\\) auf beiden Seiten", "Addition von \\(3\\) auf beiden Seiten", "Multiplikation beider Seiten mit \\(2\\)", "Vertauschen der beiden Seiten"]',
+        loesung=r"Division beider Seiten durch \(x\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m4)
+
+    ag_1_2_m5 = Aufgabe(
+        kennung="ag_1_2_m5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Für \(a > 0\) ist der Term \(\sqrt[3]{a^2}\) gegeben. Welcher der nachstehenden Ausdrücke ist gleich diesem Term?",
+        optionen=r'["\\(a^{\\frac{2}{3}}\\)", "\\(a^{\\frac{3}{2}}\\)", "\\(a^{\\frac{1}{6}}\\)", "\\(a^6\\)", "\\(a^{-\\frac{2}{3}}\\)"]',
+        loesung=r"\(a^{\frac{2}{3}}\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m5)
+
+
+    # ---------------------------------------------------------------
+    # AG 2.1 | Maturamodus
+    # ---------------------------------------------------------------
+
+    ag_2_1_m1 = Aufgabe(
+        kennung="ag_2_1_m1",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Für den Flächeninhalt \(A\) eines Dreiecks gilt: \(A = \frac{a \cdot h}{2}\). Kreuzen Sie den Ausdruck an, der sich beim Umformen nach \(h\) ergibt.",
+        optionen=r'["\\(h = \\frac{2 \\cdot A}{a}\\)", "\\(h = \\frac{A}{2 \\cdot a}\\)", "\\(h = \\frac{2 \\cdot a}{A}\\)", "\\(h = \\frac{A \\cdot a}{2}\\)", "\\(h = A - \\frac{a}{2}\\)"]',
+        loesung=r"\(h = \frac{2 \cdot A}{a}\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m1)
+
+    ag_2_1_m2 = Aufgabe(
+        kennung="ag_2_1_m2",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Ein Artikel kostet \(p\) Euro. Der Preis wird um \(15\ \%\) gesenkt. Welcher Term beschreibt den neuen Preis in Euro?",
+        optionen=r'["\\(0{,}85 \\cdot p\\)", "\\(0{,}15 \\cdot p\\)", "\\(1{,}15 \\cdot p\\)", "\\(p - 15\\)", "\\(\\frac{p}{0{,}85}\\)"]',
+        loesung=r"\(0{,}85 \cdot p\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m2)
+
+    ag_2_1_m3 = Aufgabe(
+        kennung="ag_2_1_m3",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Für die monatlichen Kosten \(K\) eines Handytarifs in Euro gilt: \(K(x) = 12 + 0{,}08 \cdot x\). Dabei ist \(x\) die Anzahl der Gesprächsminuten pro Monat. Was beschreibt die Zahl \(0{,}08\) in diesem Zusammenhang?",
+        optionen=r'["die monatliche Grundgebühr in Euro", "die Kosten pro Gesprächsminute in Euro", "die Gesamtkosten bei einer Gesprächsminute in Euro", "die Anzahl der Freiminuten pro Monat", "die Kosten für 100 Gesprächsminuten in Euro"]',
+        loesung="die Kosten pro Gesprächsminute in Euro",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m3)
+
+    ag_2_1_m4 = Aufgabe(
+        kennung="ag_2_1_m4",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Ein Anfangskapital \(K_0\) wird \(n\) Jahre lang mit dem gleichbleibenden Zinssatz \(i\) verzinst. Welche Formel beschreibt das Endkapital \(K_n\)?",
+        optionen=r'["\\(K_0 \\cdot (1 + i)^n\\)", "\\(K_0 \\cdot (1 + i \\cdot n)\\)", "\\(K_0 \\cdot i^n\\)", "\\(K_0 + (1 + i)^n\\)", "\\(K_0 \\cdot (1 - i)^n\\)"]',
+        loesung=r"\(K_0 \cdot (1 + i)^n\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m4)
+
+    ag_2_1_m5 = Aufgabe(
+        kennung="ag_2_1_m5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Welcher der nachstehenden Terme ist für alle \(x \in \mathbb{R}\) gleich dem Term \((x + 3)^2 - 9\)?",
+        optionen=r'["\\(x \\cdot (x + 6)\\)", "\\(x^2\\)", "\\(x \\cdot (x + 3)\\)", "\\(x^2 + 18\\)", "\\(x^2 - 6 \\cdot x\\)"]',
+        loesung=r"\(x \cdot (x + 6)\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m5)
+
+# ---------------------------------------------------------------
+    # AG 2.2 | Maturamodus
+    # ---------------------------------------------------------------
+
+    ag_2_2_m1 = Aufgabe(
+        kennung="ag_2_2_m1",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Ein Taxiunternehmen verrechnet eine Grundgebühr von \(4\) Euro und zusätzlich \(1{,}20\) Euro pro gefahrenem Kilometer. Gesucht ist jene Fahrtstrecke \(x\) (in Kilometern), für die der Fahrpreis genau \(22\) Euro beträgt. Welche Gleichung beschreibt diesen Sachverhalt?",
+        optionen=r'["\\(4 + 1{,}20 \\cdot x = 22\\)", "\\(4 \\cdot x + 1{,}20 = 22\\)", "\\((4 + 1{,}20) \\cdot x = 22\\)", "\\(4 + 1{,}20 = 22 \\cdot x\\)", "\\(1{,}20 \\cdot x - 4 = 22\\)"]',
+        loesung=r"\(4 + 1{,}20 \cdot x = 22\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m1)
+
+    ag_2_2_m2 = Aufgabe(
+        kennung="ag_2_2_m2",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(3 \cdot (x - 2) = 2 \cdot x + 5\). Kreuzen Sie die Lösung dieser Gleichung an.",
+        optionen=r'["\\(x = 11\\)", "\\(x = 1\\)", "\\(x = -1\\)", "\\(x = -11\\)", "\\(x = 3\\)"]',
+        loesung=r"\(x = 11\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m2)
+
+    ag_2_2_m3 = Aufgabe(
+        kennung="ag_2_2_m3",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(a \cdot x + b = 0\) mit \(a \neq 0\). Welcher Ausdruck gibt die Lösung dieser Gleichung an?",
+        optionen=r'["\\(x = -\\frac{b}{a}\\)", "\\(x = \\frac{b}{a}\\)", "\\(x = \\frac{a}{b}\\)", "\\(x = -\\frac{a}{b}\\)", "\\(x = b - a\\)"]',
+        loesung=r"\(x = -\frac{b}{a}\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m3)
+
+    ag_2_2_m4 = Aufgabe(
+        kennung="ag_2_2_m4",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Für die monatlichen Kosten eines Mobilfunktarifs in Euro gilt: \(9 + 0{,}05 \cdot x\), wobei \(x\) die Anzahl der versendeten SMS ist. Die Gleichung \(9 + 0{,}05 \cdot x = 24\) hat die Lösung \(x = 300\). Was bedeutet diese Lösung im gegebenen Zusammenhang?",
+        optionen=r'["Bei 300 versendeten SMS betragen die monatlichen Kosten 24 Euro.", "Bei 300 versendeten SMS betragen die monatlichen Kosten 9 Euro.", "Für 24 Euro können 9 SMS versendet werden.", "Die monatliche Grundgebühr beträgt 300 Euro.", "Jede versendete SMS kostet 300 Cent."]',
+        loesung="Bei 300 versendeten SMS betragen die monatlichen Kosten 24 Euro.",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m4)
+
+    ag_2_2_m5 = Aufgabe(
+        kennung="ag_2_2_m5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Welche der nachstehenden Gleichungen in \(x\) hat unendlich viele Lösungen in \(\mathbb{R}\)?",
+        optionen=r'["\\(2 \\cdot (x + 1) = 2 \\cdot x + 2\\)", "\\(2 \\cdot (x + 1) = 2 \\cdot x + 3\\)", "\\(2 \\cdot x + 1 = x + 1\\)", "\\(x + 5 = 5\\)", "\\(3 \\cdot x = 0\\)"]',
+        loesung=r"\(2 \cdot (x + 1) = 2 \cdot x + 2\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m5)
+
+
+    # ---------------------------------------------------------------
+    # AG 2.3 | Maturamodus
+    # ---------------------------------------------------------------
+
+    ag_2_3_m1 = Aufgabe(
+        kennung="ag_2_3_m1",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(x^2 - 5 \cdot x + 6 = 0\). Kreuzen Sie die Lösungsmenge dieser Gleichung in \(\mathbb{R}\) an.",
+        optionen=r'["\\(L = \\{2; 3\\}\\)", "\\(L = \\{-2; -3\\}\\)", "\\(L = \\{1; 6\\}\\)", "\\(L = \\{-1; -6\\}\\)", "\\(L = \\{5; 6\\}\\)"]',
+        loesung=r"\(L = \{2; 3\}\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m1)
+
+    ag_2_3_m2 = Aufgabe(
+        kennung="ag_2_3_m2",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(x^2 + 4 \cdot x + c = 0\) mit \(c \in \mathbb{R}\). Für welchen Wert von \(c\) hat diese Gleichung genau eine Lösung in \(\mathbb{R}\)?",
+        optionen=r'["\\(c = 4\\)", "\\(c = -4\\)", "\\(c = 0\\)", "\\(c = 2\\)", "\\(c = 16\\)"]',
+        loesung=r"\(c = 4\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m2)
+
+    ag_2_3_m3 = Aufgabe(
+        kennung="ag_2_3_m3",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Welche der nachstehenden quadratischen Gleichungen in \(x\) hat keine Lösung in \(\mathbb{R}\)?",
+        optionen=r'["\\(x^2 + 2 \\cdot x + 5 = 0\\)", "\\(x^2 + 2 \\cdot x - 5 = 0\\)", "\\(x^2 - 4 = 0\\)", "\\(x^2 = 0\\)", "\\(x^2 + 2 \\cdot x + 1 = 0\\)"]',
+        loesung=r"\(x^2 + 2 \cdot x + 5 = 0\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m3)
+
+    ag_2_3_m4 = Aufgabe(
+        kennung="ag_2_3_m4",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Die Gleichung \(x^2 + b \cdot x + c = 0\) mit \(b, c \in \mathbb{R}\) hat genau zwei voneinander verschiedene Lösungen in \(\mathbb{R}\). Was gilt in diesem Fall für die Diskriminante \(D = b^2 - 4 \cdot c\)?",
+        optionen=r'["\\(D > 0\\)", "\\(D = 0\\)", "\\(D < 0\\)", "\\(D \\geq 0\\)", "\\(D \\leq 0\\)"]',
+        loesung=r"\(D > 0\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m4)
+
+    ag_2_3_m5 = Aufgabe(
+        kennung="ag_2_3_m5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Eine quadratische Gleichung in \(x\) hat die Lösungen \(x_1 = -1\) und \(x_2 = 4\). Welche der nachstehenden Gleichungen trifft auf diesen Sachverhalt zu?",
+        optionen=r'["\\(x^2 - 3 \\cdot x - 4 = 0\\)", "\\(x^2 + 3 \\cdot x - 4 = 0\\)", "\\(x^2 - 3 \\cdot x + 4 = 0\\)", "\\(x^2 + 5 \\cdot x + 4 = 0\\)", "\\(x^2 - 5 \\cdot x + 4 = 0\\)"]',
+        loesung=r"\(x^2 - 3 \cdot x - 4 = 0\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m5)
 
     db.session.commit()
-    print("Seed fertig!")
+    
+    # ---------------------------------------------------------------
+    # AG 2.4 | Maturamodus
+    # ---------------------------------------------------------------
+
+    ag_2_4_m1 = Aufgabe(
+        kennung="ag_2_4_m1",
+        typ="mc_1ausN",
+        aufgabenstellung=r"An einem Schulausflug nehmen \(S\) Schülerinnen und Schüler sowie \(B\) Begleitpersonen teil. Die Anzahl der Schülerinnen und Schüler ist höchstens das 8-Fache der Anzahl der Begleitpersonen. Welche Ungleichung beschreibt diesen Zusammenhang?",
+        optionen=r'["\\(S \\geq 8 \\cdot B\\)", "\\(8 \\cdot S \\leq B\\)", "\\(S \\leq 8 \\cdot B\\)", "\\(S \\leq \\frac{B}{8}\\)", "\\(S + B \\leq 8\\)"]',
+        loesung=r"\(S \leq 8 \cdot B\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m1)
+
+    ag_2_4_m2 = Aufgabe(
+        kennung="ag_2_4_m2",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist die Ungleichung \(-3 \cdot x + 7 \geq 1\). Kreuzen Sie die Lösungsmenge dieser Ungleichung in \(\mathbb{R}\) an.",
+        optionen=r'["\\(]-\\infty; 2]\\)", "\\([2; +\\infty[\\)", "\\(]-\\infty; -2]\\)", "\\([-2; +\\infty[\\)", "\\(]-\\infty; 2[\\)"]',
+        loesung=r"\(]-\infty; 2]\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m2)
+
+    ag_2_4_m3 = Aufgabe(
+        kennung="ag_2_4_m3",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Ein Haushalt vergleicht zwei Erdgasanbieter. Anbieter A verrechnet jährlich \(300\) Euro Grundgebühr und \(3\) Cent pro kWh, Anbieter B verrechnet \(420\) Euro Grundgebühr und \(2{,}4\) Cent pro kWh. Die Ungleichung \(0{,}024 \cdot x + 420 < 0{,}03 \cdot x + 300\) hat die Lösung \(x > 20\,000\). Was bedeutet diese Lösung im gegebenen Zusammenhang?",
+        optionen=r'["Bei einem Jahresverbrauch von mehr als 20 000 kWh ist Anbieter A günstiger.", "Bei einem Jahresverbrauch von weniger als 20 000 kWh ist Anbieter B günstiger.", "Anbieter B ist bei jedem Jahresverbrauch günstiger.", "Bei einem Jahresverbrauch von mehr als 20 000 kWh ist Anbieter B günstiger.", "Bei einem Jahresverbrauch von genau 20 000 kWh spart man 20 000 Euro."]',
+        loesung="Bei einem Jahresverbrauch von mehr als 20 000 kWh ist Anbieter B günstiger.",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m3)
+
+    ag_2_4_m4 = Aufgabe(
+        kennung="ag_2_4_m4",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist die Ungleichung \(2 \cdot x - 3 \cdot y \leq 12\). Welches der nachstehenden Zahlenpaare \((x \mid y)\) ist eine Lösung dieser Ungleichung?",
+        optionen=r'["\\((9 \\mid 1)\\)", "\\((3 \\mid -2)\\)", "\\((10 \\mid 0)\\)", "\\((8 \\mid -1)\\)", "\\((7 \\mid -3)\\)"]',
+        loesung=r"\((3 \mid -2)\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m4)
+
+    ag_2_4_m5 = Aufgabe(
+        kennung="ag_2_4_m5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben sind zwei lineare Ungleichungen: \(\text{I}: 2 \cdot x + 5 > 1\) und \(\text{II}: -x + 4 \geq 0\). Gesucht sind alle reellen Zahlen \(x\), die beide Ungleichungen erfüllen. Kreuzen Sie das zutreffende Intervall an.",
+        optionen=r'["\\([-2; 4[\\)", "\\(]-2; 4[\\)", "\\([-2; 4]\\)", "\\(]-\\infty; -2[\\)", "\\(]-2; 4]\\)"]',
+        loesung=r"\(]-2; 4]\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m5)
+
+
+    # ---------------------------------------------------------------
+    # AG 2.5 | Maturamodus
+    # ---------------------------------------------------------------
+
+    ag_2_5_m1 = Aufgabe(
+        kennung="ag_2_5_m1",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Bei einer Veranstaltung werden insgesamt \(200\) Karten verkauft, davon \(a\) Kinderkarten zu je \(5\) Euro und \(b\) Erwachsenenkarten zu je \(12\) Euro. Der Verkaufserlös beträgt \(1\,700\) Euro. Welches Gleichungssystem dient der Berechnung von \(a\) und \(b\)?",
+        optionen=r'["\\(a + b = 1700\\) und \\(5 \\cdot a + 12 \\cdot b = 200\\)", "\\(a + b = 200\\) und \\(5 \\cdot a + 12 \\cdot b = 1700\\)", "\\(a + b = 200\\) und \\(12 \\cdot a + 5 \\cdot b = 1700\\)", "\\(5 \\cdot a + 12 \\cdot b = 200\\) und \\(a + b = 1700\\)", "\\(a + b = 200\\) und \\(17 \\cdot (a + b) = 1700\\)"]',
+        loesung=r"\(a + b = 200\) und \(5 \cdot a + 12 \cdot b = 1700\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m1)
+
+    ag_2_5_m2 = Aufgabe(
+        kennung="ag_2_5_m2",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist das Gleichungssystem \(\text{I}: x + y = 10\) und \(\text{II}: 2 \cdot x - y = 2\). Kreuzen Sie die Lösungsmenge dieses Gleichungssystems an.",
+        optionen=r'["\\(L = \\{(6 \\mid 4)\\}\\)", "\\(L = \\{(2 \\mid 8)\\}\\)", "\\(L = \\{(8 \\mid 2)\\}\\)", "\\(L = \\{(4 \\mid 6)\\}\\)", "\\(L = \\{(5 \\mid 5)\\}\\)"]',
+        loesung=r"\(L = \{(4 \mid 6)\}\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m2)
+
+    ag_2_5_m3 = Aufgabe(
+        kennung="ag_2_5_m3",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben ist ein Gleichungssystem in \(x\) und \(y\) mit \(a, c \in \mathbb{R}\): \(\text{I}: 2 \cdot x - y = 3\) und \(\text{II}: a \cdot x + 2 \cdot y = c\). Für welche Werte von \(a\) und \(c\) hat dieses Gleichungssystem keine Lösung?",
+        optionen=r'["\\(a = -4\\) und \\(c = 0\\)", "\\(a = -4\\) und \\(c = -6\\)", "\\(a = 4\\) und \\(c = 0\\)", "\\(a = 2\\) und \\(c = 3\\)", "\\(a = 0\\) und \\(c = -6\\)"]',
+        loesung=r"\(a = -4\) und \(c = 0\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m3)
+
+    ag_2_5_m4 = Aufgabe(
+        kennung="ag_2_5_m4",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Ein lineares Gleichungssystem in zwei Variablen hat unendlich viele Lösungen. Was gilt in diesem Fall für die beiden zugehörigen Geraden?",
+        optionen=r'["Die beiden Geraden sind parallel und voneinander verschieden.", "Die beiden Geraden schneiden einander in genau einem Punkt.", "Die beiden Geraden sind identisch.", "Die beiden Geraden stehen normal aufeinander.", "Die beiden Geraden schneiden einander in genau zwei Punkten."]',
+        loesung="Die beiden Geraden sind identisch.",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m4)
+
+    ag_2_5_m5 = Aufgabe(
+        kennung="ag_2_5_m5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Aus zwei Futtersorten soll eine Mischung von \(100\) kg mit einem Proteinanteil von \(20\ \%\) hergestellt werden. Sorte A hat einen Proteinanteil von \(12\ \%\), Sorte B einen von \(30\ \%\). Es werden \(a\) kg der Sorte A mit \(b\) kg der Sorte B gemischt. Welches Gleichungssystem dient der Berechnung von \(a\) und \(b\)?",
+        optionen=r'["\\(a + b = 100\\) und \\(0{,}12 \\cdot a + 0{,}30 \\cdot b = 0{,}20\\)", "\\(a + b = 20\\) und \\(0{,}12 \\cdot a + 0{,}30 \\cdot b = 100\\)", "\\(a + b = 100\\) und \\(12 \\cdot a + 30 \\cdot b = 20\\)", "\\(a + b = 100\\) und \\(0{,}30 \\cdot a + 0{,}12 \\cdot b = 20\\)", "\\(a + b = 100\\) und \\(0{,}12 \\cdot a + 0{,}30 \\cdot b = 20\\)"]',
+        loesung=r"\(a + b = 100\) und \(0{,}12 \cdot a + 0{,}30 \cdot b = 20\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    
+    db.session.add(ag_2_5_m5)

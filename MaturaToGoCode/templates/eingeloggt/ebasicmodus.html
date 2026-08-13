@@ -8,6 +8,7 @@
     <h1>Basicmodus</h1>
   
     <p>{{ aufgabe.aufgabenstellung }}</p>
+    <p>{{ anweisungen[aufgabe.typ] }}</p>
     <details class="erklaerung">
     <summary>💡 Erklärung</summary>
     {% for gk in aufgabe.grundkompetenzen %}
@@ -24,7 +25,8 @@
         <button class="antwort-option">{{ option }}</button>
     {% endfor %}
 </div>
-
+    <button id="bestaetigen">Bestätigen</button>
+<a href="{{ url_for('ebasicmodus') }}" id="weiter" class="btn" style="display:none;">Weiter</a>
     <a href="{{ url_for('ebasicmodus') }}" class="btn">Weiter</a>
 </main>
 

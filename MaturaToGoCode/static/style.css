@@ -37,6 +37,9 @@ header{
     z-index: 1000;
 }
 
+main{
+    padding-bottom: 4rem;
+}
 nav{
     flex-grow: 1;
 }
@@ -90,6 +93,10 @@ button {
 button:hover {
     background-color: #0d9488;   /* wird zum Teal, wenn Maus drüber */
 }
+
+input {
+    font-size: 20px;
+ }
 
 
 .btn {
@@ -192,6 +199,9 @@ footer {
   body{
     font-size: large;
   }
+  input {
+    font-size: 17px;
+ }
 
   .logo {
     width: 60px;
@@ -222,7 +232,8 @@ footer {
     margin-right: 1rem;
 }
 .antwort-option {
-    background-color: #959a8f;             
+    background-color: #959a8f; 
+    margin: 0.5rem;            
 }
 
 .richtig {
@@ -235,3 +246,11 @@ footer {
     color: white;
 }
 
+
+.antwort-option.gewaehlt {
+    border: 3px solid #ffd600;
+}
+
+.katex {
+    white-space: nowrap;
+}
