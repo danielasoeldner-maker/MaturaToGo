@@ -5,12 +5,22 @@
 <main>
     <h1>Startseite</h1>
     <h2>Dein Status:</h2>
-    <p>Du hast bisher x Punkte gesammelt!</p>
+    <p>Du hast bisher {{ current_user.punkte }} Punkte gesammelt!</p>
 
     <h2>Weiter machen</h2>
 
     <a href="{{ url_for('ebasicmodus') }}" class="btn">Basics</a>
     <a href="{{ url_for('ematuramodus') }}" class="btn">Matura</a>
+
+    <h2>Dein Fortschritt:</h2>
+    {% if beherrschung %}
+        {% for gk_code, prozent in beherrschung.items() %}
+            <p>{{ gk_code }}: {{ prozent }}% richtig gewählt</p>
+        {% endfor %}
+    {% else %}
+        <p>Du hast noch keine Aufgaben beantwortet – leg los!</p>
+    {% endif %}
+
 
 
 

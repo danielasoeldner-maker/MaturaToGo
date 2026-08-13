@@ -1,11 +1,11 @@
 import json
 
-from flask import Flask, render_template, url_for, request, flash, redirect
+from flask import Flask, render_template, url_for, request, flash, redirect, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import LoginManager, UserMixin, login_user, logout_user, current_user, login_required
 from datetime import datetime, timedelta
-
+from sqlalchemy import func
 
 app = Flask(__name__)
 
@@ -14,7 +14,7 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///maturatogo.db'
 app.config['SECRET_KEY'] = '65hevhFgz657hfvgfhv'  # Für Flash-Meldungen und Sessions
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
-erklaerung = db.Column(db.Text, nullable=False)      # die ~2 Seiten Lehrtext
+
 
 class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
@@ -99,6 +99,32 @@ with app.app_context():
     db.create_all()
 
 
+
+
+def beherrschung_alle(user):
+    ergebnisse = (
+        db.session.query(
+            aufgabe_gk.c.gk_code,
+            func.count().label("gesamt"),
+            func.sum(func.cast(Beantwortet.war_richtig, db.Integer)).label("richtig")
+        )
+        .join(Aufgabe, Aufgabe.id == Beantwortet.aufgabe_id)
+        .join(aufgabe_gk, aufgabe_gk.c.aufgabe_id == Aufgabe.id)
+        .filter(Beantwortet.user_id == user.id)
+        .group_by(aufgabe_gk.c.gk_code)
+        .all()
+    )
+
+    beherrschung = {}
+    for gk_code, gesamt, richtig in ergebnisse:
+        prozent = round((richtig or 0) / gesamt * 100)
+        beherrschung[gk_code] = prozent
+    return beherrschung
+
+
+
+
+
 @app.route("/")
 def startseite():
     return render_template("index.html")
@@ -167,54 +193,16 @@ def maturamodus():
     return render_template("maturamodus.html")
 
 
-@app.route("/ebasicmodus", methods=["GET", "POST"])
+@app.route("/ebasicmodus")
 @login_required
 def ebasicmodus():
-    if request.method == "POST":
-        gewaehlte_antwort = request.form["antwort"]
-        aufgabe_id = request.form["aufgabe_id"]
-        aufgabe = Aufgabe.query.get(aufgabe_id)
-
-        war_richtig = (gewaehlte_antwort == aufgabe.loesung)   # True/False
-
-        # in Beantwortet-Tabelle speichern
-        neue_antwort = Beantwortet(
-            user_id=current_user.id,
-            aufgabe_id=aufgabe.id,
-            war_richtig=war_richtig
-        )
-        db.session.add(neue_antwort)
-        db.session.commit()
-
-        flash("Richtig!" if war_richtig else "Leider falsch.")
-
-    # (GET) Aufgabe anzeigen
     aufgabe = Aufgabe.query.first()
     optionen = json.loads(aufgabe.optionen)
     return render_template("eingeloggt/ebasicmodus.html", aufgabe=aufgabe, optionen=optionen)
 
-@app.route("/ematuramodus", methods=["GET", "POST"])
+@app.route("/ematuramodus")
 @login_required
 def ematuramodus():
-    if request.method == "POST":
-        gewaehlte_antwort = request.form["antwort"]
-        aufgabe_id = request.form["aufgabe_id"]
-        aufgabe = Aufgabe.query.get(aufgabe_id)
-
-        war_richtig = (gewaehlte_antwort == aufgabe.loesung)   # True/False
-
-        # in Beantwortet-Tabelle speichern
-        neue_antwort = Beantwortet(
-            user_id=current_user.id,
-            aufgabe_id=aufgabe.id,
-            war_richtig=war_richtig
-        )
-        db.session.add(neue_antwort)
-        db.session.commit()
-
-        flash("Richtig!" if war_richtig else "Leider falsch.")
-
-    # (GET) Aufgabe anzeigen
     aufgabe = Aufgabe.query.first()
     optionen = json.loads(aufgabe.optionen)
     return render_template("eingeloggt/ematuramodus.html", aufgabe=aufgabe, optionen=optionen)
@@ -231,7 +219,8 @@ def load_user(user_id):
 @app.route("/estart")
 @login_required
 def estart():
-    return render_template("eingeloggt/estart.html")
+    beherrschung = beherrschung_alle(current_user)
+    return render_template("eingeloggt/estart.html", beherrschung=beherrschung)
 
 @app.route("/ebasicstart")
 @login_required
@@ -242,3 +231,24 @@ def ebasicstart():
 @login_required
 def ematurastart():
     return render_template("eingeloggt/ematurastart.html")
+
+@app.route("/antwort-speichern", methods=["POST"])
+@login_required
+def antwort_speichern():
+    daten = request.get_json()
+    aufgabe_id = daten["aufgabe_id"]
+    gewaehlte_antwort = daten["antwort"]
+
+    aufgabe = Aufgabe.query.get(aufgabe_id)
+    war_richtig = (gewaehlte_antwort == aufgabe.loesung)
+
+    neue_antwort = Beantwortet(
+        user_id=current_user.id,
+        aufgabe_id=aufgabe.id,
+        war_richtig=war_richtig
+    )
+    db.session.add(neue_antwort)
+    db.session.commit()
+
+    return jsonify({"war_richtig": war_richtig})
+

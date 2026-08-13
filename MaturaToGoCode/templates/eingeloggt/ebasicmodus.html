@@ -19,7 +19,7 @@
 <!-- TODO Schritt 28: Buttons wieder mit fetch ans Backend, um Antwort zu speichern.
      Aktuell nur JS-Feedback (Schritt 17), noch KEIN Speichern in Beantwortet-Tabelle! -->
 
-<div id="aufgabe" data-loesung="{{ aufgabe.loesung }}">
+<div id="aufgabe" data-loesung="{{ aufgabe.loesung }}" data-aufgabe-id="{{ aufgabe.id }}">
     {% for option in optionen %}
         <button class="antwort-option">{{ option }}</button>
     {% endfor %}
