@@ -2,11 +2,19 @@
 {% extends "eingeloggt/base_eingeloggt.html" %}
 {% block content %}
 
-
+<main>
     <h1>Startseite</h1>
-    
+    <h2>Dein Status:</h2>
+    <p>Du hast bisher x Punkte gesammelt!</p>
+
+    <h2>Weiter machen</h2>
+
+    <a href="{{ url_for('ebasicmodus') }}" class="btn">Basics</a>
+    <a href="{{ url_for('ematuramodus') }}" class="btn">Matura</a>
 
 
 
+
+</main>
 
 {% endblock %}

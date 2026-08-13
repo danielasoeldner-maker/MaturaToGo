@@ -22,8 +22,8 @@
       <nav>
         <ul>
           <li><a href="{{ url_for('estart') }}">Start</a></li>
-            <li><a href="{{ url_for('ebasicmodus') }}">Basics</a></li>
-            <li><a href="{{ url_for('ematuramodus') }}">Matura</a></li>
+            <li><a href="{{ url_for('ebasicstart') }}">Basics</a></li>
+            <li><a href="{{ url_for('ematurastart') }}">Matura</a></li>
             <li class="hellomessage">Hallo, {{ current_user.username }}!</li>
             <li><a href="{{ url_for('logout') }}">Logout</a></li>
 </ul>
@@ -42,8 +42,10 @@
     {% block content %}{% endblock %}
 
      <footer>
+       
        <p>&copy; 2026 MaturaToGo.</p>
         <address>Kontakt: maturatogo@gmail.com</address>
      </footer>
+     <script src="{{ url_for('static', filename='script.js') }}"></script>
   </body>
-</html
+</html>

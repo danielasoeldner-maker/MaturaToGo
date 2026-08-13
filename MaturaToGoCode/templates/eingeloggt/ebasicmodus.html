@@ -3,13 +3,29 @@
 
 {% extends "eingeloggt/base_eingeloggt.html" %}
 {% block content %}
-
+<main>
 
     <h1>Basicmodus</h1>
+  
     <p>{{ aufgabe.aufgabenstellung }}</p>
-    <p>{{ aufgabe.optionen}}</p>
+    <details class="erklaerung">
+    <summary>💡 Erklärung</summary>
+    {% for gk in aufgabe.grundkompetenzen %}
+        <h3>{{ gk.code }}</h3>
+        <p>{{ gk.erklaerung }}</p>
+    {% endfor %}
+</details>
 
+<!-- TODO Schritt 28: Buttons wieder mit fetch ans Backend, um Antwort zu speichern.
+     Aktuell nur JS-Feedback (Schritt 17), noch KEIN Speichern in Beantwortet-Tabelle! -->
 
+<div id="aufgabe" data-loesung="{{ aufgabe.loesung }}">
+    {% for option in optionen %}
+        <button class="antwort-option">{{ option }}</button>
+    {% endfor %}
+</div>
 
+    <a href="{{ url_for('ebasicmodus') }}" class="btn">Weiter</a>
+</main>
 
 {% endblock %}

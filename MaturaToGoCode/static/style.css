@@ -221,3 +221,17 @@ footer {
     color: #16a34a; /* Grün */
     margin-right: 1rem;
 }
+.antwort-option {
+    background-color: #959a8f;             
+}
+
+.richtig {
+    background-color: #4caf50;   /* grün */
+    color: white;
+}
+
+.falsch {
+    background-color: #e53935;   /* rot */
+    color: white;
+}
+
