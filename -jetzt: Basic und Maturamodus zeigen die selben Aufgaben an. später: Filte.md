@@ -51,3 +51,9 @@ im eigenen Profil anzeigen. (Erklärung/Lösungsweg = Profil-Feature)
 - weiter bei 1.1 2 aus 5 schauen ob funktioniert ht
 
 -TODO: auch direkt in die einzelne GK springen
+
+- Cookie
+
+- Abbildungen auswählen können
+
+-noch näher an das original ran bzg optik. zb. kreuzerl setzen nicht eine antwort auswählen

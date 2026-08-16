@@ -492,6 +492,31 @@ with app.app_context():
     )
     db.session.add(ag_1_2_m5)
 
+# --- AG 1.2 | mc_2aus5 ----------------------------------------
+
+    ag_1_2_m6 = Aufgabe(
+        kennung="ag_1_2_m6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben ist der Term \(\frac{x + 1}{(x - 2) \cdot (x + 5)}\). Kreuzen Sie die beiden Werte an, für die dieser Term nicht definiert ist.",
+        optionen=r'["\\(x = 2\\)", "\\(x = -5\\)", "\\(x = -1\\)", "\\(x = 0\\)", "\\(x = 5\\)"]',
+        loesung=r'["\\(x = 2\\)", "\\(x = -5\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m6)
+
+    ag_1_2_m7 = Aufgabe(
+        kennung="ag_1_2_m7",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Kreuzen Sie die beiden Gleichungen an, die keine Lösung in \(\mathbb{R}\) haben.",
+        optionen=r'["\\(x^2 = -9\\)", "\\(x^2 = 9\\)", "\\(\\sqrt{x} = -2\\)", "\\(x + 4 = 4\\)", "\\(x^3 = -27\\)"]',
+        loesung=r'["\\(x^2 = -9\\)", "\\(\\sqrt{x} = -2\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m7)
 
     # ---------------------------------------------------------------
     # AG 2.1 | Maturamodus
@@ -557,6 +582,31 @@ with app.app_context():
     )
     db.session.add(ag_2_1_m5)
 
+# --- AG 2.1 | mc_2aus5 ----------------------------------------
+
+    ag_2_1_m6 = Aufgabe(
+        kennung="ag_2_1_m6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Kreuzen Sie die beiden Terme an, die für alle \(x \in \mathbb{R}\) gleich dem Term \((x - 4) \cdot (x + 4)\) sind.",
+        optionen=r'["\\(x^2 + 16\\)", "\\(x^2 - 16\\)", "\\((x - 4)^2\\)", "\\((x + 4) \\cdot (x - 4)\\)", "\\(x^2 - 8 \\cdot x + 16\\)"]',
+        loesung=r'["\\(x^2 - 16\\)", "\\((x + 4) \\cdot (x - 4)\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m6)
+
+    ag_2_1_m7 = Aufgabe(
+        kennung="ag_2_1_m7",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für die Gesamtkosten \(K\) eines Betriebs in Euro gilt: \(K(x) = 250 + 4 \cdot x\). Dabei ist \(x\) die produzierte Stückzahl. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Bei 50 Stück betragen die Kosten 250 Euro.", "Die Fixkosten betragen 250 Euro.", "Bei doppelter Stückzahl verdoppeln sich die Kosten.", "Die Kosten pro zusätzlich produziertem Stück betragen 4 Euro.", "Die Kosten pro Stück betragen 250 Euro."]',
+        loesung=r'["Die Fixkosten betragen 250 Euro.", "Die Kosten pro zusätzlich produziertem Stück betragen 4 Euro."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m7)
 # ---------------------------------------------------------------
     # AG 2.2 | Maturamodus
     # ---------------------------------------------------------------
@@ -621,7 +671,31 @@ with app.app_context():
     )
     db.session.add(ag_2_2_m5)
 
+# --- AG 2.2 | mc_2aus5 ----------------------------------------
 
+    ag_2_2_m6 = Aufgabe(
+        kennung="ag_2_2_m6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(4 \cdot x - 8 = 12\). Kreuzen Sie die beiden Gleichungen an, die zu dieser Gleichung äquivalent sind.",
+        optionen=r'["\\(4 \\cdot x = 4\\)", "\\(4 \\cdot x = 20\\)", "\\(2 \\cdot x - 4 = 12\\)", "\\(x - 2 = 3\\)", "\\(x = 20\\)"]',
+        loesung=r'["\\(4 \\cdot x = 20\\)", "\\(x - 2 = 3\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m6)
+
+    ag_2_2_m7 = Aufgabe(
+        kennung="ag_2_2_m7",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für die monatlichen Kosten eines Mobilfunktarifs in Euro gilt: \(K(x) = 15 + 0{,}10 \cdot x\). Dabei ist \(x\) die Anzahl der versendeten SMS. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Bei 0 versendeten SMS entstehen keine Kosten.", "Die monatliche Grundgebühr beträgt 15 Euro.", "Jede versendete SMS kostet 15 Cent.", "Bei 100 versendeten SMS betragen die Kosten 25 Euro.", "Bei 200 versendeten SMS sind die Kosten doppelt so hoch wie bei 100 SMS."]',
+        loesung=r'["Die monatliche Grundgebühr beträgt 15 Euro.", "Bei 100 versendeten SMS betragen die Kosten 25 Euro."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m7)
     # ---------------------------------------------------------------
     # AG 2.3 | Maturamodus
     # ---------------------------------------------------------------
@@ -688,6 +762,31 @@ with app.app_context():
 
     db.session.commit()
     
+# --- AG 2.3 | mc_2aus5 ----------------------------------------
+
+    ag_2_3_m6 = Aufgabe(
+        kennung="ag_2_3_m6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Kreuzen Sie die beiden Gleichungen an, die genau eine Lösung in \(\mathbb{R}\) haben.",
+        optionen=r'["\\(x^2 - 9 = 0\\)", "\\(x^2 - 6 \\cdot x + 9 = 0\\)", "\\(x^2 + 9 = 0\\)", "\\(x^2 + 6 \\cdot x + 5 = 0\\)", "\\(x^2 = 0\\)"]',
+        loesung=r'["\\(x^2 - 6 \\cdot x + 9 = 0\\)", "\\(x^2 = 0\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m6)
+
+    ag_2_3_m7 = Aufgabe(
+        kennung="ag_2_3_m7",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die Gleichung \(x^2 + p \cdot x + 8 = 0\) mit \(p \in \mathbb{R}\) hat die Lösungen \(x_1 = 2\) und \(x_2 = 4\). Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["\\(p = 6\\)", "\\(p = -6\\)", "Die Summe der beiden Lösungen ist 8.", "Das Produkt der beiden Lösungen ist 8.", "Die Diskriminante der Gleichung ist 0."]',
+        loesung=r'["\\(p = -6\\)", "Das Produkt der beiden Lösungen ist 8."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m7)
     # ---------------------------------------------------------------
     # AG 2.4 | Maturamodus
     # ---------------------------------------------------------------
@@ -752,7 +851,31 @@ with app.app_context():
     )
     db.session.add(ag_2_4_m5)
 
+# --- AG 2.4 | mc_2aus5 ----------------------------------------
 
+    ag_2_4_m6 = Aufgabe(
+        kennung="ag_2_4_m6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben ist die Ungleichung \(x + 2 \cdot y \geq 6\). Kreuzen Sie die beiden Zahlenpaare \((x \mid y)\) an, die Lösungen dieser Ungleichung sind.",
+        optionen=r'["\\((6 \\mid 0)\\)", "\\((1 \\mid 1)\\)", "\\((2 \\mid 2)\\)", "\\((0 \\mid 2)\\)", "\\((4 \\mid -1)\\)"]',
+        loesung=r'["\\((6 \\mid 0)\\)", "\\((2 \\mid 2)\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m6)
+
+    ag_2_4_m7 = Aufgabe(
+        kennung="ag_2_4_m7",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben ist die Ungleichung \(-2 \cdot x + 6 > 0\). Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Die Lösungsmenge ist \\(]3; +\\infty[\\).", "\\(x = 3\\) ist eine Lösung.", "Die Lösungsmenge ist \\(]-\\infty; 3[\\).", "\\(x = 5\\) ist eine Lösung.", "\\(x = 0\\) ist eine Lösung."]',
+        loesung=r'["Die Lösungsmenge ist \\(]-\\infty; 3[\\).", "\\(x = 0\\) ist eine Lösung."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m7)
     # ---------------------------------------------------------------
     # AG 2.5 | Maturamodus
     # ---------------------------------------------------------------
@@ -817,3 +940,29 @@ with app.app_context():
     )
     
     db.session.add(ag_2_5_m5)
+    
+    # --- AG 2.5 | mc_2aus5 ----------------------------------------
+
+    ag_2_5_m6 = Aufgabe(
+        kennung="ag_2_5_m6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Kreuzen Sie die beiden Gleichungssysteme an, die keine Lösung in \(\mathbb{R}^2\) haben.",
+        optionen=r'["\\(\\text{I}: x + y = 4\\), \\(\\text{II}: x + y = 6\\)", "\\(\\text{I}: x + y = 4\\), \\(\\text{II}: x - y = 0\\)", "\\(\\text{I}: 2 \\cdot x + y = 3\\), \\(\\text{II}: 4 \\cdot x + 2 \\cdot y = 6\\)", "\\(\\text{I}: 2 \\cdot x + y = 3\\), \\(\\text{II}: 4 \\cdot x + 2 \\cdot y = 10\\)", "\\(\\text{I}: x = 1\\), \\(\\text{II}: y = 2\\)"]',
+        loesung=r'["\\(\\text{I}: x + y = 4\\), \\(\\text{II}: x + y = 6\\)", "\\(\\text{I}: 2 \\cdot x + y = 3\\), \\(\\text{II}: 4 \\cdot x + 2 \\cdot y = 10\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m6)
+
+    ag_2_5_m7 = Aufgabe(
+        kennung="ag_2_5_m7",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben ist das Gleichungssystem \(\text{I}: 3 \cdot x + y = 6\) und \(\text{II}: 6 \cdot x + 2 \cdot y = 12\). Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Das Gleichungssystem hat genau eine Lösung.", "Das Gleichungssystem hat unendlich viele Lösungen.", "Die beiden Geraden sind parallel und voneinander verschieden.", "Die beiden Geraden sind identisch.", "Das Gleichungssystem hat keine Lösung."]',
+        loesung=r'["Das Gleichungssystem hat unendlich viele Lösungen.", "Die beiden Geraden sind identisch."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m7)

@@ -1,0 +1,32 @@
+{% extends "eingeloggt/base_eingeloggt.html" %}
+{% block content %}
+<main>
+    <h1>Üben: {{ gk_code }}</h1>
+
+<p>{{ aufgabe.aufgabenstellung }}</p>
+
+{% if aufgabe.bild %}
+    <img src="{{ url_for('static', filename='aufgaben/' + aufgabe.bild) }}"
+         alt="Abbildung zur Aufgabe" class="aufgaben-bild">
+{% endif %}
+
+<p>{{ anweisungen[aufgabe.typ] }}</p>
+
+    <details class="erklaerung">
+        <summary>💡 Stoff</summary>
+        {% for gk in aufgabe.grundkompetenzen %}
+            <h3>{{ gk.code }}</h3>
+            <p>{{ gk.erklaerung }}</p>
+        {% endfor %}
+    </details>
+
+    <div id="aufgabe" data-loesung="{{ aufgabe.loesung }}" data-aufgabe-id="{{ aufgabe.id }}" data-typ="{{ aufgabe.typ }}">
+        {% for option in optionen %}
+            <button class="antwort-option" data-wert="{{ option }}">{{ option }}</button>
+        {% endfor %}
+    </div>
+
+    <button id="bestaetigen">Bestätigen</button>
+    <a href="{{ url_for('egkmodus', gk_code=gk_code) }}" id="weiter" class="btn" style="display:none;">Weiter</a>
+</main>
+{% endblock %}

@@ -78,6 +78,7 @@ class Aufgabe(db.Model):
     ist_basics = db.Column(db.Boolean, default=False)
     grundkompetenzen = db.relationship('Grundkompetenz', secondary=aufgabe_gk, backref='aufgaben')
     kennung = db.Column(db.String(30), unique=True, nullable=False)
+    bild = db.Column(db.String(200), nullable=True)
 
     def __repr__(self):
         return f"Aufgabe({self.id})"
@@ -271,3 +272,29 @@ def antwort_speichern():
 def anweisungen_bereitstellen():
     return {"anweisungen": ANWEISUNGEN}
 
+@app.route("/egkuebersicht")
+@login_required
+def egkuebersicht():
+    grundkompetenzen = Grundkompetenz.query.order_by(
+        Grundkompetenz.bereich_name,
+        Grundkompetenz.reihenfolge
+    ).all()
+    return render_template("eingeloggt/egkuebersicht.html", grundkompetenzen=grundkompetenzen)
+
+@app.route("/egkmodus/<gk_code>")
+@login_required
+def egkmodus(gk_code):
+    aufgaben = Aufgabe.query.filter(
+        Aufgabe.grundkompetenzen.any(code=gk_code),
+        Aufgabe.ist_basics == False          # nur Matura-Aufgaben
+    ).all()
+
+    if not aufgaben:
+        flash(f"Zu {gk_code} gibt es noch keine Matura-Aufgaben.")
+        return redirect(url_for("egkuebersicht"))
+
+    aufgabe = random.choice(aufgaben)
+    optionen = json.loads(aufgabe.optionen)
+    random.shuffle(optionen)
+    return render_template("eingeloggt/egkmodus.html",
+                           aufgabe=aufgabe, optionen=optionen, gk_code=gk_code)

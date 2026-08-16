@@ -1,0 +1,14 @@
+{% extends "eingeloggt/base_eingeloggt.html" %}
+{% block content %}
+<main>
+    <h1>Freies Üben – Grundkompetenz wählen</h1>
+
+<div class="gk-raster">
+    {% for gk in grundkompetenzen %}
+        <a href="{{ url_for('egkmodus', gk_code=gk.code) }}">
+            {{ gk.code }}
+        </a>
+    {% endfor %}
+</div>
+</main>
+{% endblock %}

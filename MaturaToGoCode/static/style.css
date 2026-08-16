@@ -254,3 +254,25 @@ footer {
 .katex {
     white-space: nowrap;
 }
+
+.gk-raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.gk-raster a {
+    aspect-ratio: 1 / 1;          /* macht die Kacheln quadratisch */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* dein Button-Styling: Hintergrund, Rand, etc. */
+}
+
+.aufgaben-bild {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1rem 0;
+}
