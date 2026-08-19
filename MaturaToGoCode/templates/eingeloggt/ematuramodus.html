@@ -1,35 +1,68 @@
 {% extends "eingeloggt/base_eingeloggt.html" %}
 {% block content %}
-
 <main>
     <h1>Maturamodus</h1>
-    <br>
 
-<p>{{ aufgabe.aufgabenstellung }}</p>
+    <p>{{ aufgabe.aufgabenstellung }}</p>
 
-{% if aufgabe.bild %}
-    <img src="{{ url_for('static', filename='aufgaben/' + aufgabe.bild) }}"
-         alt="Abbildung zur Aufgabe" class="aufgaben-bild">
-{% endif %}
+    {% if aufgabe.bild %}
+        <img src="{{ url_for('static', filename='aufgaben/' + aufgabe.bild) }}"
+             alt="" class="aufgaben-bild">
+    {% endif %}
 
-<p>{{ anweisungen[aufgabe.typ] }}</p>
-    <br>
-    
-    <br>
-<div id="aufgabe"
-     data-loesung="{{ aufgabe.loesung }}"
-     data-aufgabe-id="{{ aufgabe.id }}"
-     data-typ="{{ aufgabe.typ }}">
-    {% for option in optionen %}
-        <button class="antwort-option" data-wert="{{ option }}">{{ option }}</button>
-    {% endfor %}
-</div>
-<br>
+    <p>{{ anweisungen[aufgabe.typ] }}</p>
+
+    {% if aufgabe.typ == "zuordnung" %}
+        {# --- ZUORDNUNG links, Legende rechts --- #}
+        <div class="zuordnung-layout">
+
+            <div id="zuordnung"
+                 data-loesung="{{ aufgabe.loesung }}"
+                 data-aufgabe-id="{{ aufgabe.id }}">
+                {% for aussage in daten.links %}
+                <div class="zuordnung-zeile">
+                    <span class="zuordnung-aussage">{{ aussage }}</span>
+                    <select class="zuordnung-select" data-index="{{ loop.index0 }}">
+                        <option value="">–</option>
+                        {% for antwort in daten.rechts %}
+                            <option value="{{ ['A','B','C','D','E','F'][loop.index0] }}">
+                                {{ ['A','B','C','D','E','F'][loop.index0] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="antwort-legende">
+                {% for antwort in daten.rechts %}
+                    <p><strong>{{ ['A','B','C','D','E','F'][loop.index0] }}:</strong> {{ antwort }}</p>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    {% elif aufgabe.typ == "zahleneingabe" %}
+        <div id="zahl"
+             data-loesung="{{ aufgabe.loesung }}"
+             data-aufgabe-id="{{ aufgabe.id }}">
+            <input type="text" id="zahl-eingabe" class="zahl-eingabe" placeholder="Ergebnis eingeben">
+        </div>
+
+    {% else %}
+        <div id="aufgabe"
+             data-loesung="{{ aufgabe.loesung }}"
+             data-aufgabe-id="{{ aufgabe.id }}"
+             data-typ="{{ aufgabe.typ }}">
+            {% for option in daten %}
+                <button class="antwort-option" data-wert="{{ option }}">{{ option }}</button>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <p id="fehlermeldung" class="fehlermeldung" style="display:none;"></p>
+
     <button id="bestaetigen">Bestätigen</button>
     <a href="{{ url_for('ematuramodus') }}" id="weiter" class="btn" style="display:none;">Weiter</a>
-
-
-   
 </main>
-<br><br>
 {% endblock %}

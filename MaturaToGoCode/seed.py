@@ -456,6 +456,31 @@ with app.app_context():
     )
     db.session.add(ag_1_1_m9)
     
+    # --- AG 1.1 | zahleneingabe -----------------------------------
+
+    ag_1_1_m10 = Aufgabe(
+        kennung="ag_1_1_m10",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die Menge \(A = \{x \in \mathbb{Z} \mid -3 < x \leq 4\}\). Geben Sie die Anzahl der Elemente dieser Menge an.",
+        optionen=None,
+        loesung="7",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m10)
+
+    ag_1_1_m11 = Aufgabe(
+        kennung="ag_1_1_m11",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben sind die sechs Zahlen \(\sqrt{16}\), \(-\frac{5}{2}\), \(0\), \(\pi\), \(\frac{7}{7}\) und \(\sqrt{3}\). Geben Sie an, wie viele dieser Zahlen ganze Zahlen sind.",
+        optionen=None,
+        loesung="3",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m11)
 # ---------------------------------------------------------------
     # AG 1.2 | Maturamodus
     # ---------------------------------------------------------------
@@ -560,6 +585,46 @@ with app.app_context():
         grundkompetenzen=[ag_1_2]
     )
     db.session.add(ag_1_2_m8)
+    
+    # --- AG 1.2 | zuordnung ---------------------------------------
+
+    ag_1_2_m9 = Aufgabe(
+        kennung="ag_1_2_m9",
+        typ="zuordnung",
+        aufgabenstellung=r"Ordnen Sie jedem der vier Terme die größtmögliche Definitionsmenge in \(\mathbb{R}\) aus A bis F zu.",
+        optionen=r'{"links": ["\\(\\frac{1}{x - 4}\\)", "\\(\\sqrt{x - 4}\\)", "\\(\\frac{1}{x + 4}\\)", "\\(x^2 - 4\\)"], "rechts": ["\\(\\mathbb{R} \\setminus \\{4\\}\\)", "\\([4; +\\infty[\\)", "\\(\\mathbb{R} \\setminus \\{-4\\}\\)", "\\(\\mathbb{R}\\)", "\\(]-\\infty; 4]\\)", "\\(\\mathbb{R} \\setminus \\{-4; 4\\}\\)"]}',
+        loesung=r'["A", "B", "C", "D"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m9)
+    
+    # --- AG 1.2 | zahleneingabe -----------------------------------
+
+    ag_1_2_m10 = Aufgabe(
+        kennung="ag_1_2_m10",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist der Term \(\frac{1}{x - 3} + \frac{1}{x + 5}\). Geben Sie die Anzahl jener reellen Zahlen an, für die dieser Term nicht definiert ist.",
+        optionen=None,
+        loesung="2",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m10)
+
+    ag_1_2_m11 = Aufgabe(
+        kennung="ag_1_2_m11",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist der Term \(\sqrt{x - 7}\). Geben Sie die kleinste reelle Zahl \(x\) an, für die dieser Term definiert ist.",
+        optionen=None,
+        loesung="7",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m11)
     # ---------------------------------------------------------------
     # AG 2.1 | Maturamodus
     # ---------------------------------------------------------------
@@ -665,6 +730,45 @@ with app.app_context():
     )
     db.session.add(ag_2_1_m8)
     
+    # --- AG 2.1 | zuordnung ---------------------------------------
+
+    ag_2_1_m9 = Aufgabe(
+        kennung="ag_2_1_m9",
+        typ="zuordnung",
+        aufgabenstellung=r"Ein Rechteck hat die Seitenlängen \(a\) und \(b\), wobei \(a > b\) gilt. Ordnen Sie jedem der vier Terme die zutreffende Bedeutung aus A bis F zu.",
+        optionen=r'{"links": ["\\(2 \\cdot (a + b)\\)", "\\(a \\cdot b\\)", "\\(a + b\\)", "\\(2 \\cdot a\\)"], "rechts": ["Umfang des Rechtecks", "Flächeninhalt des Rechtecks", "halber Umfang des Rechtecks", "Summe der beiden längeren Seiten", "Länge der Diagonale", "halber Flächeninhalt des Rechtecks"]}',
+        loesung=r'["A", "B", "C", "D"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m9)
+    
+    # --- AG 2.1 | zahleneingabe -----------------------------------
+
+    ag_2_1_m10 = Aufgabe(
+        kennung="ag_2_1_m10",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Für den Umfang \(U\) eines Rechtecks gilt: \(U = 2 \cdot (a + b)\). Berechnen Sie den Umfang für \(a = 12\) und \(b = 5\).",
+        optionen=None,
+        loesung="34",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m10)
+
+    ag_2_1_m11 = Aufgabe(
+        kennung="ag_2_1_m11",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Ein Artikel kostet \(240\) Euro. Der Preis wird um \(35\ \%\) gesenkt. Berechnen Sie den neuen Preis in Euro.",
+        optionen=None,
+        loesung="156",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m11)
 # ---------------------------------------------------------------
     # AG 2.2 | Maturamodus
     # ---------------------------------------------------------------
@@ -770,6 +874,45 @@ with app.app_context():
     )
     db.session.add(ag_2_2_m8)
     
+    # --- AG 2.2 | zuordnung ---------------------------------------
+
+    ag_2_2_m9 = Aufgabe(
+        kennung="ag_2_2_m9",
+        typ="zuordnung",
+        aufgabenstellung=r"Ordnen Sie jeder der vier Gleichungen ihre Lösung aus A bis F zu.",
+        optionen=r'{"links": ["\\(2 \\cdot x + 6 = 10\\)", "\\(3 \\cdot x = -6\\)", "\\(x - 5 = 0\\)", "\\(4 \\cdot x + 2 = 2\\)"], "rechts": ["\\(x = 2\\)", "\\(x = -2\\)", "\\(x = 5\\)", "\\(x = 0\\)", "\\(x = -5\\)", "\\(x = 8\\)"]}',
+        loesung=r'["A", "B", "C", "D"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m9)
+    
+    # --- AG 2.2 | zahleneingabe -----------------------------------
+
+    ag_2_2_m10 = Aufgabe(
+        kennung="ag_2_2_m10",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(5 \cdot (x - 3) = 2 \cdot x + 9\). Berechnen Sie die Lösung dieser Gleichung.",
+        optionen=None,
+        loesung="8",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m10)
+
+    ag_2_2_m11 = Aufgabe(
+        kennung="ag_2_2_m11",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Ein Taxiunternehmen verrechnet eine Grundgebühr von \(4\) Euro und zusätzlich \(1{,}20\) Euro pro gefahrenem Kilometer. Berechnen Sie jene Fahrtstrecke in Kilometern, für die der Fahrpreis genau \(22\) Euro beträgt.",
+        optionen=None,
+        loesung="15",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m11)
     # ---------------------------------------------------------------
     # AG 2.3 | Maturamodus
     # ---------------------------------------------------------------
@@ -876,6 +1019,46 @@ with app.app_context():
         grundkompetenzen=[ag_2_3]
     )
     db.session.add(ag_2_3_m8)
+    
+    # --- AG 2.3 | zuordnung ---------------------------------------
+
+    ag_2_3_m9 = Aufgabe(
+        kennung="ag_2_3_m9",
+        typ="zuordnung",
+        aufgabenstellung=r"Ordnen Sie jeder der vier quadratischen Gleichungen ihre Lösungsmenge in \(\mathbb{R}\) aus A bis F zu.",
+        optionen=r'{"links": ["\\(x^2 - 4 = 0\\)", "\\(x^2 + 4 = 0\\)", "\\(x^2 - 4 \\cdot x + 4 = 0\\)", "\\(x^2 - x - 6 = 0\\)"], "rechts": ["\\(L = \\{-2; 2\\}\\)", "\\(L = \\{\\}\\)", "\\(L = \\{2\\}\\)", "\\(L = \\{-2; 3\\}\\)", "\\(L = \\{-4; 4\\}\\)", "\\(L = \\{0; 4\\}\\)"]}',
+        loesung=r'["A", "B", "C", "D"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m9)
+    
+    # --- AG 2.3 | zahleneingabe -----------------------------------
+
+    ag_2_3_m10 = Aufgabe(
+        kennung="ag_2_3_m10",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(x^2 - 7 \cdot x + 12 = 0\). Geben Sie die größere der beiden Lösungen an.",
+        optionen=None,
+        loesung="4",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m10)
+
+    ag_2_3_m11 = Aufgabe(
+        kennung="ag_2_3_m11",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(x^2 + 6 \cdot x + c = 0\) mit \(c \in \mathbb{R}\). Berechnen Sie jenen Wert von \(c\), für den diese Gleichung genau eine Lösung in \(\mathbb{R}\) hat.",
+        optionen=None,
+        loesung="9",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m11)
     # ---------------------------------------------------------------
     # AG 2.4 | Maturamodus
     # ---------------------------------------------------------------
@@ -980,6 +1163,46 @@ with app.app_context():
         grundkompetenzen=[ag_2_4]
     )
     db.session.add(ag_2_4_m8)
+    
+    # --- AG 2.4 | zuordnung ---------------------------------------
+
+    ag_2_4_m9 = Aufgabe(
+        kennung="ag_2_4_m9",
+        typ="zuordnung",
+        aufgabenstellung=r"Ordnen Sie jeder der vier Ungleichungen ihre Lösungsmenge in \(\mathbb{R}\) aus A bis F zu.",
+        optionen=r'{"links": ["\\(x - 2 > 0\\)", "\\(x - 2 \\geq 0\\)", "\\(-x + 2 > 0\\)", "\\(-x + 2 \\geq 0\\)"], "rechts": ["\\(]2; +\\infty[\\)", "\\([2; +\\infty[\\)", "\\(]-\\infty; 2[\\)", "\\(]-\\infty; 2]\\)", "\\(]-2; +\\infty[\\)", "\\(]-\\infty; -2]\\)"]}',
+        loesung=r'["A", "B", "C", "D"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m9)
+    
+        # --- AG 2.4 | zahleneingabe -----------------------------------
+
+    ag_2_4_m10 = Aufgabe(
+        kennung="ag_2_4_m10",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die Ungleichung \(3 \cdot x - 5 \leq 16\). Geben Sie die größte ganze Zahl an, die diese Ungleichung erfüllt.",
+        optionen=None,
+        loesung="7",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m10)
+
+    ag_2_4_m11 = Aufgabe(
+        kennung="ag_2_4_m11",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die Ungleichung \(-2 \cdot x + 9 > 1\). Geben Sie die größte ganze Zahl an, die diese Ungleichung erfüllt.",
+        optionen=None,
+        loesung="3",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m11)
     # ---------------------------------------------------------------
     # AG 2.5 | Maturamodus
     # ---------------------------------------------------------------
@@ -1085,6 +1308,50 @@ with app.app_context():
         grundkompetenzen=[ag_2_5]
     )
     db.session.add(ag_2_5_m8)
+    
+    # --- AG 2.5 | zuordnung ---------------------------------------
+
+    ag_2_5_m9 = Aufgabe(
+        kennung="ag_2_5_m9",
+        typ="zuordnung",
+        aufgabenstellung=r"Ordnen Sie jedem der vier Gleichungssysteme in \(x\) und \(y\) die zutreffende Aussage über seine Lösungen aus A bis F zu.",
+        optionen=r'{"links": ["\\(x + y = 3\\) und \\(x - y = 1\\)", "\\(x + y = 3\\) und \\(x + y = 5\\)", "\\(x + y = 3\\) und \\(2 \\cdot x + 2 \\cdot y = 6\\)", "\\(y = 2\\) und \\(x = 1\\)"], "rechts": ["genau eine Lösung, nämlich \\((2 \\mid 1)\\)", "keine Lösung", "unendlich viele Lösungen", "genau eine Lösung, nämlich \\((1 \\mid 2)\\)", "genau eine Lösung, nämlich \\((3 \\mid 0)\\)", "genau zwei Lösungen"]}',
+        loesung=r'["A", "B", "C", "D"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m9)
+    
+        # --- AG 2.5 | zahleneingabe -----------------------------------
+
+    ag_2_5_m10 = Aufgabe(
+        kennung="ag_2_5_m10",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist das Gleichungssystem \(\text{I}: 2 \cdot x + y = 11\) und \(\text{II}: x - y = 1\). Berechnen Sie den Wert von \(x\).",
+        optionen=None,
+        loesung="4",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m10)
+
+    ag_2_5_m11 = Aufgabe(
+        kennung="ag_2_5_m11",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Bei einer Veranstaltung werden insgesamt \(150\) Karten verkauft: Kinderkarten zu je \(6\) Euro und Erwachsenenkarten zu je \(14\) Euro. Der Verkaufserlös beträgt \(1\,500\) Euro. Berechnen Sie die Anzahl der verkauften Kinderkarten.",
+        optionen=None,
+        loesung="75",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m11)
+    
+    
+    
+    
     
     db.session.commit()
     print("Aufgaben erfolgreich in die Datenbank eingefügt.")

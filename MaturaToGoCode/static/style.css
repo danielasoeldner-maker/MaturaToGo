@@ -310,3 +310,45 @@ footer {
     padding: 0.6rem 1rem;
     margin: 0.5rem 0;
 }
+
+.zahl-eingabe {
+    font-size: 16px;
+    padding: 0.5rem;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+}
+.zahl-eingabe.richtig {
+    border-color: #4caf50;
+    background-color: #e8f5e9;
+    color: #1a1a1a;
+}
+.zahl-eingabe.falsch {
+    border-color: #e53935;
+    background-color: #ffebee;
+    color: #1a1a1a;
+}
+
+.antwort-legende {
+    background-color: #f5f5f5;
+    border-radius: 6px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+.antwort-legende p {
+    margin: 0.3rem 0;
+}
+
+.zuordnung-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;    /* beide oben ausgerichtet */
+}
+
+.zuordnung-layout #zuordnung {
+    flex: 1 1 250px;
+}
+
+.zuordnung-layout .antwort-legende {
+    flex: 1 1 250px;
+}

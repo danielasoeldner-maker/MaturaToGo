@@ -1,0 +1,19 @@
+{% extends "eingeloggt/base_eingeloggt.html" %}
+{% block content %}
+<main>
+    <h1>Zahleneingabe</h1>
+    <p>{{ aufgabe.aufgabenstellung }}</p>
+    <p>{{ anweisungen[aufgabe.typ] }}</p>
+
+    <div id="zahl"
+         data-loesung="{{ aufgabe.loesung }}"
+         data-aufgabe-id="{{ aufgabe.id }}">
+        <input type="text" id="zahl-eingabe" class="zahl-eingabe" placeholder="Ergebnis eingeben">
+    </div>
+
+    <p id="fehlermeldung" class="fehlermeldung" style="display:none;"></p>
+
+    <button id="bestaetigen">Bestätigen</button>
+    <a href="#" id="weiter" class="btn" style="display:none;">Weiter</a>
+</main>
+{% endblock %}

@@ -216,15 +216,14 @@ def ebasicmodus():
 @app.route("/ematuramodus")
 @login_required
 def ematuramodus():
-    alle_aufgaben = Aufgabe.query.all()
+    alle_aufgaben = Aufgabe.query.filter_by(ist_basics=False).all()
     if not alle_aufgaben:
         flash("Momentan sind keine Aufgaben verfügbar.")
         return redirect(url_for("estart"))
 
     aufgabe = random.choice(alle_aufgaben)
-    optionen = json.loads(aufgabe.optionen)
-    random.shuffle(optionen)   
-    return render_template("eingeloggt/ematuramodus.html", aufgabe=aufgabe, optionen=optionen)
+    daten = json.loads(aufgabe.optionen) if aufgabe.optionen else None
+    return render_template("eingeloggt/ematuramodus.html", aufgabe=aufgabe, daten=daten)
 
 @app.route("/logout")
 def logout():
@@ -286,7 +285,7 @@ def egkuebersicht():
 def egkmodus(gk_code):
     aufgaben = Aufgabe.query.filter(
         Aufgabe.grundkompetenzen.any(code=gk_code),
-        Aufgabe.ist_basics == False          # nur Matura-Aufgaben
+        Aufgabe.ist_basics == False
     ).all()
 
     if not aufgaben:
@@ -294,10 +293,10 @@ def egkmodus(gk_code):
         return redirect(url_for("egkuebersicht"))
 
     aufgabe = random.choice(aufgaben)
-    optionen = json.loads(aufgabe.optionen)
-    random.shuffle(optionen)
+    daten = json.loads(aufgabe.optionen) if aufgabe.optionen else None
+
     return render_template("eingeloggt/egkmodus.html",
-                           aufgabe=aufgabe, optionen=optionen, gk_code=gk_code)
+                           aufgabe=aufgabe, daten=daten, gk_code=gk_code)
     
 @app.route("/ezuordnung/<kennung>")
 @login_required
@@ -305,3 +304,9 @@ def ezuordnung(kennung):
     aufgabe = Aufgabe.query.filter_by(kennung=kennung).first()
     daten = json.loads(aufgabe.optionen)      # {"links": [...], "rechts": [...]}
     return render_template("eingeloggt/ezuordnung.html", aufgabe=aufgabe, daten=daten)
+
+@app.route("/ezahl/<kennung>")
+@login_required
+def ezahl(kennung):
+    aufgabe = Aufgabe.query.filter_by(kennung=kennung).first()
+    return render_template("eingeloggt/ezahl.html", aufgabe=aufgabe)

@@ -23,8 +23,10 @@
 - App-Stores: nur mit Web-Verkauf (kein In-App-Kauf, 30 %-Falle)
 - Avatare: vorgefertigte Bilder, Spalte `avatar`, evtl. per Level freischaltbar
 - Konstruktions-/Zeichenformat interaktiv
-- Drag-and-Drop bei Zuordnung
+- Drag-and-Drop bei Zuordnung bzw so ähnlich wie matura
 - Rechtsform: GmbH/FlexCo nur bei Investor/Partner/Haftungsfall
+- TODO (v2): selbstkontrolle-Aufgabentyp (offene Aufgaben, "Lösung anzeigen" 
+  → "hatte ich richtig/falsch"-Buttons, vom Examen ausgenommen)
 
 ## Offene Business-Fragen
 - Go-to-Market: erste 50 Schüler (Nachhilfe-Kontakte? Lehrkräfte als Multiplikatoren?)
