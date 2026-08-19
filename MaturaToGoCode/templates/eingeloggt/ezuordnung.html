@@ -1,0 +1,34 @@
+{% extends "eingeloggt/base_eingeloggt.html" %}
+{% block content %}
+<main>
+    <h1>Zuordnung</h1>
+    <p>{{ aufgabe.aufgabenstellung }}</p>
+
+    <div id="zuordnung"
+         data-loesung="{{ aufgabe.loesung }}"
+         data-aufgabe-id="{{ aufgabe.id }}">
+
+        {% for aussage in daten.links %}
+        <div class="zuordnung-zeile">
+            <span class="zuordnung-aussage">{{ aussage }}</span>
+
+            <select class="zuordnung-select" data-index="{{ loop.index0 }}">
+                <option value="">– wählen –</option>
+                {% for antwort in daten.rechts %}
+                    <option value="{{ ['A','B','C','D','E','F'][loop.index0] }}">
+                        {{ ['A','B','C','D','E','F'][loop.index0] }}: {{ antwort }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endfor %}
+    </div>
+
+    <p id="fehlermeldung" class="fehlermeldung" style="display:none;"></p>
+
+    <button id="bestaetigen">Bestätigen</button>
+    <a href="#" id="weiter" class="btn" style="display:none;">Weiter</a>
+</main>
+
+<script src="{{ url_for('static', filename='zuordnung.js') }}"></script>
+{% endblock %}

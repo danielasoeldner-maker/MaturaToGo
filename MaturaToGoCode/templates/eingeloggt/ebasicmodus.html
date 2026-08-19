@@ -7,8 +7,14 @@
 
     <h1>Basicmodus</h1>
   
-    <p>{{ aufgabe.aufgabenstellung }}</p>
-    <p>{{ anweisungen[aufgabe.typ] }}</p>
+<p>{{ aufgabe.aufgabenstellung }}</p>
+
+{% if aufgabe.bild %}
+    <img src="{{ url_for('static', filename='aufgaben/' + aufgabe.bild) }}"
+         alt="Abbildung zur Aufgabe" class="aufgaben-bild">
+{% endif %}
+
+<p>{{ anweisungen[aufgabe.typ] }}</p>
     <details class="erklaerung">
     <summary>💡 Erklärung</summary>
     {% for gk in aufgabe.grundkompetenzen %}

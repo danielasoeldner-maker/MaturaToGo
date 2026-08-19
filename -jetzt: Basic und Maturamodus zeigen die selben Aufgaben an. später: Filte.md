@@ -44,13 +44,8 @@ im eigenen Profil anzeigen. (Erklärung/Lösungsweg = Profil-Feature)
 
 - bei neuladen der seite bei einer aufgabe soll die gleiche wieder kommwn
 
-- TODO testseite entfernen: -app.py, index.html, test.html
 
-- TODO Seite mit den GK nochmal gegliedert
-
-- weiter bei 1.1 2 aus 5 schauen ob funktioniert ht
-
--TODO: auch direkt in die einzelne GK springen
+- nicht zb ag 100 prozent rivhtig sondern wieviel absolviert
 
 - Cookie
 

@@ -276,3 +276,37 @@ footer {
     display: block;
     margin: 1rem 0;
 }
+
+.zuordnung-zeile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.zuordnung-aussage {
+    min-width: 80px;
+}
+.zuordnung-select {
+    font-size: 16px;
+    padding: 0.3rem;
+}
+
+.zuordnung-select.richtig {
+    border: 2px solid #4caf50;
+    background-color: #b4e9c3;
+    color:#1a1a1a
+}
+.zuordnung-select.falsch {
+    border: 2px solid #e53935;
+    background-color: #d9abab;
+    color:#1a1a1a
+
+}
+.fehlermeldung {
+    color: #c62828;
+    background-color: #ffebee;
+    border: 1px solid #ef9a9a;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    margin: 0.5rem 0;
+}

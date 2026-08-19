@@ -427,7 +427,35 @@ with app.app_context():
     db.session.add(ag_1_1_m7)
 
 
+# --- AG 1.1 | mc_2aus5 mit Bild -------------------------------
 
+    ag_1_1_m8 = Aufgabe(
+        kennung="ag_1_1_m8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Auf der nachstehenden Zahlengeraden sind fünf Zahlen \(A\) bis \(E\) markiert. Kreuzen Sie die beiden Zahlen an, die in \(\mathbb{Z}\) liegen.",
+        bild="ag_1_1_m8.png",
+        optionen=r'["\\(A\\)", "\\(B\\)", "\\(C\\)", "\\(D\\)", "\\(E\\)"]',
+        loesung=r'["\\(B\\)", "\\(D\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m8)
+    
+# --- AG 1.1 | zuordnung ---------------------------------------
+
+    ag_1_1_m9 = Aufgabe(
+        kennung="ag_1_1_m9",
+        typ="zuordnung",
+        aufgabenstellung="Ordnen Sie jeder der vier angeführten Zahlen die zutreffende Beschreibung aus A bis F zu.",
+        optionen=r'{"links": ["\\(\\sqrt{49}\\)", "\\(-\\frac{6}{2}\\)", "\\(\\sqrt{7}\\)", "\\(\\frac{3}{8}\\)"], "rechts": ["natürliche Zahl", "ganze Zahl, aber keine natürliche Zahl", "rationale Zahl, aber keine ganze Zahl", "irrationale Zahl", "komplexe Zahl, aber keine reelle Zahl", "keine Zahl"]}',
+        loesung=r'["A", "B", "D", "C"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m9)
+    
 # ---------------------------------------------------------------
     # AG 1.2 | Maturamodus
     # ---------------------------------------------------------------
@@ -518,6 +546,20 @@ with app.app_context():
     )
     db.session.add(ag_1_2_m7)
 
+# --- AG 1.2 | mc_2aus5 mit Bild -------------------------------
+
+    ag_1_2_m8 = Aufgabe(
+        kennung="ag_1_2_m8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die nachstehende Abbildung zeigt eine Teilmenge von \(\mathbb{R}\) auf der Zahlengeraden. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        bild="ag_1_2_m8.png",
+        optionen=r'["Die Zahl 2 gehört zur dargestellten Menge.", "Die Zahl 5 gehört zur dargestellten Menge.", "Die Zahl 3,5 gehört zur dargestellten Menge.", "Die Zahl 1,5 gehört zur dargestellten Menge.", "Die dargestellte Menge enthält endlich viele Zahlen."]',
+        loesung=r'["Die Zahl 2 gehört zur dargestellten Menge.", "Die Zahl 3,5 gehört zur dargestellten Menge."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m8)
     # ---------------------------------------------------------------
     # AG 2.1 | Maturamodus
     # ---------------------------------------------------------------
@@ -607,6 +649,22 @@ with app.app_context():
         grundkompetenzen=[ag_2_1]
     )
     db.session.add(ag_2_1_m7)
+    
+# --- AG 2.1 | mc_2aus5 mit Bild -------------------------------
+
+    ag_2_1_m8 = Aufgabe(
+        kennung="ag_2_1_m8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die nachstehende Abbildung zeigt ein Rechteck mit den Seitenlängen \(x\) und \(x + 3\). Kreuzen Sie die beiden Terme an, die den Umfang dieses Rechtecks beschreiben.",
+        bild="ag_2_1_m8.png",
+        optionen=r'["\\(4 \\cdot x + 6\\)", "\\(x \\cdot (x + 3)\\)", "\\(2 \\cdot (2 \\cdot x + 3)\\)", "\\(2 \\cdot x + 3\\)", "\\(x^2 + 3 \\cdot x\\)"]',
+        loesung=r'["\\(4 \\cdot x + 6\\)", "\\(2 \\cdot (2 \\cdot x + 3)\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m8)
+    
 # ---------------------------------------------------------------
     # AG 2.2 | Maturamodus
     # ---------------------------------------------------------------
@@ -696,6 +754,22 @@ with app.app_context():
         grundkompetenzen=[ag_2_2]
     )
     db.session.add(ag_2_2_m7)
+    
+# --- AG 2.2 | mc_2aus5 mit Bild -------------------------------
+
+    ag_2_2_m8 = Aufgabe(
+        kennung="ag_2_2_m8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Eine Strecke der Länge 30 ist gemäß der nachstehenden Abbildung unterteilt. Kreuzen Sie die beiden Gleichungen an, die der Berechnung von \(x\) dienen.",
+        bild="ag_2_2_m8.png",
+        optionen=r'["\\(2 \\cdot x = 30\\)", "\\(2 \\cdot x + 6 = 30\\)", "\\(x + 6 = 30\\)", "\\(x + x + 6 = 30\\)", "\\(2 \\cdot (x + 6) = 30\\)"]',
+        loesung=r'["\\(2 \\cdot x + 6 = 30\\)", "\\(x + x + 6 = 30\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m8)
+    
     # ---------------------------------------------------------------
     # AG 2.3 | Maturamodus
     # ---------------------------------------------------------------
@@ -760,7 +834,7 @@ with app.app_context():
     )
     db.session.add(ag_2_3_m5)
 
-    db.session.commit()
+
     
 # --- AG 2.3 | mc_2aus5 ----------------------------------------
 
@@ -787,6 +861,21 @@ with app.app_context():
         grundkompetenzen=[ag_2_3]
     )
     db.session.add(ag_2_3_m7)
+    
+# --- AG 2.3 | mc_2aus5 mit Bild -------------------------------
+
+    ag_2_3_m8 = Aufgabe(
+        kennung="ag_2_3_m8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die nachstehende Abbildung zeigt den Graphen einer quadratischen Funktion \(f\). Betrachtet wird die Gleichung \(f(x) = 0\). Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        bild="ag_2_3_m8.png",
+        optionen=r'["Die zugehörige Gleichung hat genau zwei Lösungen in \\(\\mathbb{R}\\).", "Die zugehörige Gleichung hat keine Lösung in \\(\\mathbb{R}\\).", "Die Lösungen der zugehörigen Gleichung sind 1 und 5.", "Die Diskriminante der zugehörigen Gleichung ist negativ.", "Die Lösungen der zugehörigen Gleichung sind 0 und 3."]',
+        loesung=r'["Die zugehörige Gleichung hat genau zwei Lösungen in \\(\\mathbb{R}\\).", "Die Lösungen der zugehörigen Gleichung sind 1 und 5."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m8)
     # ---------------------------------------------------------------
     # AG 2.4 | Maturamodus
     # ---------------------------------------------------------------
@@ -876,6 +965,21 @@ with app.app_context():
         grundkompetenzen=[ag_2_4]
     )
     db.session.add(ag_2_4_m7)
+    
+# --- AG 2.4 | mc_2aus5 mit Bild -------------------------------
+
+    ag_2_4_m8 = Aufgabe(
+        kennung="ag_2_4_m8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die nachstehende Abbildung zeigt die Lösungsmenge einer linearen Ungleichung in \(x\) auf der Zahlengeraden. Kreuzen Sie die beiden Ungleichungen an, die diese Lösungsmenge haben.",
+        bild="ag_2_4_m8.png",
+        optionen=r'["\\(x \\leq 4\\)", "\\(x < 4\\)", "\\(-x \\geq -4\\)", "\\(x \\geq 4\\)", "\\(-x \\leq -4\\)"]',
+        loesung=r'["\\(x \\leq 4\\)", "\\(-x \\geq -4\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m8)
     # ---------------------------------------------------------------
     # AG 2.5 | Maturamodus
     # ---------------------------------------------------------------
@@ -966,3 +1070,21 @@ with app.app_context():
         grundkompetenzen=[ag_2_5]
     )
     db.session.add(ag_2_5_m7)
+    
+# --- AG 2.5 | mc_2aus5 mit Bild -------------------------------
+
+    ag_2_5_m8 = Aufgabe(
+        kennung="ag_2_5_m8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die nachstehende Abbildung zeigt die Graphen der beiden Geraden \(g\) und \(h\), die zu einem linearen Gleichungssystem in zwei Variablen gehören. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        bild="ag_2_5_m8.png",
+        optionen=r'["Das Gleichungssystem hat genau eine Lösung.", "Das Gleichungssystem hat keine Lösung.", "Die Lösung ist \\((2 \\mid 3)\\).", "Die beiden Geraden sind parallel.", "Die Lösung ist \\((3 \\mid 2)\\)."]',
+        loesung=r'["Das Gleichungssystem hat genau eine Lösung.", "Die Lösung ist \\((2 \\mid 3)\\)."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m8)
+    
+    db.session.commit()
+    print("Aufgaben erfolgreich in die Datenbank eingefügt.")

@@ -298,3 +298,10 @@ def egkmodus(gk_code):
     random.shuffle(optionen)
     return render_template("eingeloggt/egkmodus.html",
                            aufgabe=aufgabe, optionen=optionen, gk_code=gk_code)
+    
+@app.route("/ezuordnung/<kennung>")
+@login_required
+def ezuordnung(kennung):
+    aufgabe = Aufgabe.query.filter_by(kennung=kennung).first()
+    daten = json.loads(aufgabe.optionen)      # {"links": [...], "rechts": [...]}
+    return render_template("eingeloggt/ezuordnung.html", aufgabe=aufgabe, daten=daten)
