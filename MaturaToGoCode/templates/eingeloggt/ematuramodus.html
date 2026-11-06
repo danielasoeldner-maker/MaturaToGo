@@ -3,6 +3,15 @@
 <main>
     <h1>Maturamodus</h1>
 
+    {% if aufgabe.grundkompetenzen %}
+     <p class="gk-anzeige">
+         {% for gk in aufgabe.grundkompetenzen %}
+             {{ gk.code }}{% if not loop.last %}, {% endif %}
+         {% endfor %}
+     </p>
+    {% endif %}
+
+
     <p>{{ aufgabe.aufgabenstellung }}</p>
 
     {% if aufgabe.bild %}

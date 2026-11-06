@@ -1,0 +1,40 @@
+{% extends "eingeloggt/base_eingeloggt.html" %}
+{% block content %}
+<main>
+    <h1>Lückentext</h1>
+    <p>{{ aufgabe.aufgabenstellung }}</p>
+
+    {# Der Text mit nummerierten Platzhaltern #}
+    <p class="luecke-text">
+        {% for teil in teile %}
+            {{ teil }}
+            {% if not loop.last %}
+                <span class="luecke-marke">&nbsp;&nbsp;{{ ['①','②','③','④'][loop.index0] }}&nbsp;&nbsp;</span>
+            {% endif %}
+        {% endfor %}
+    </p>
+
+    {# Die Auswahl-Blöcke, einer pro Lücke #}
+    <div id="luecke"
+         data-loesung="{{ aufgabe.loesung }}"
+         data-aufgabe-id="{{ aufgabe.id }}">
+
+{% for optionen in luecken %}
+    {% set block_index = loop.index0 %}
+    <div class="luecke-block" data-block="{{ block_index }}">
+        <p class="luecke-block-titel">{{ ['①','②','③','④'][block_index] }}</p>
+        {% for option in optionen %}
+            <button class="luecke-option" data-block="{{ block_index }}" data-wert="{{ option }}">
+                {{ option }}
+            </button>
+        {% endfor %}
+    </div>
+{% endfor %}
+    </div>
+
+    <p id="fehlermeldung" class="fehlermeldung" style="display:none;"></p>
+
+    <button id="bestaetigen">Bestätigen</button>
+    <a href="#" id="weiter" class="btn" style="display:none;">Weiter</a>
+</main>
+{% endblock %}

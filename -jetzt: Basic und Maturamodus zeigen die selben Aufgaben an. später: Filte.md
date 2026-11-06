@@ -52,3 +52,5 @@ im eigenen Profil anzeigen. (Erklärung/Lösungsweg = Profil-Feature)
 - Abbildungen auswählen können
 
 -noch näher an das original ran bzg optik. zb. kreuzerl setzen nicht eine antwort auswählen
+
+- 2 aus n: eror wähle nich eines aus machen

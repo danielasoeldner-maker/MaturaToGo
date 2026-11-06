@@ -6,6 +6,7 @@ if (aufgabeDiv) {
     const typ = aufgabeDiv.dataset.typ;
     const bestaetigenBtn = document.querySelector("#bestaetigen");
     const weiterBtn = document.querySelector("#weiter");
+    const fehlermeldung = document.querySelector("#fehlermeldung");
 
     // Wie viele Antworten dürfen gewählt werden?
     const maxAuswahl = (typ === "mc_2aus5") ? 2 : 1;
@@ -28,6 +29,17 @@ if (aufgabeDiv) {
     // --- Bestätigen (prüfen, färben, speichern) ---
     bestaetigenBtn.addEventListener("click", function() {
         const gewaehlte = document.querySelectorAll(".antwort-option.gewaehlt");
+                // Wie viele müssen es sein?
+        const anzahlNoetig = (typ === "mc_2aus5") ? 2 : 1;
+
+        if (gewaehlte.length !== anzahlNoetig) {
+            fehlermeldung.textContent = (anzahlNoetig === 2)
+                ? "Bitte wähle genau zwei Antworten aus."
+                : "Bitte wähle eine Antwort aus.";
+            fehlermeldung.style.display = "block";
+            return;
+        }
+        fehlermeldung.style.display = "none";
         if (gewaehlte.length === 0) return;   // nichts gewählt → nichts tun
 
         // Lösung(en) einlesen

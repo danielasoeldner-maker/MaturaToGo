@@ -1,5 +1,5 @@
 
-from app import app, db, Bereich, Grundkompetenz, Aufgabe
+from app import app, db, Bereich, Grundkompetenz, Aufgabe, Lernstand
 
 with app.app_context():
 
@@ -336,8 +336,727 @@ with app.app_context():
 
 
 
+    # ===============================================================
+    # AG 1.1 | Originalaufgaben aus dem Aufgabenpool (Typ 1)
+    # Quelle: Bundesministerium für Bildung, CC BY 4.0
+    # ===============================================================
+
+    ag_1_1_o1 = Aufgabe(
+        kennung="ag_1_1_o1",
+        typ="zuordnung",
+        aufgabenstellung="Gegeben sind vier Eigenschaften von Zahlen sowie sechs Zahlen. Ordnen Sie den vier Eigenschaften von Zahlen jeweils die Zahl mit dieser Eigenschaft aus A bis F zu.",
+        optionen=r'{"links": ["negative ganze Zahl", "negative irrationale Zahl", "positive ganze Zahl", "positive irrationale Zahl"], "rechts": ["\\(2 - \\sqrt{10}\\)", "\\(10^{-2}\\)", "\\(-\\sqrt{10}^2\\)", "\\(2 : (-10)\\)", "\\(\\sqrt{10} : 2\\)", "\\(\\left(-\\sqrt{10}\\right)^2\\)"]}',
+        loesung=r'["C", "A", "F", "E"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o1)
+
+    ag_1_1_o2 = Aufgabe(
+        kennung="ag_1_1_o2",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben sind folgende Zahlen: \(-\frac{1}{2}\); \(\frac{\pi}{5}\); \(3{,}\dot{5}\); \(\sqrt{3}\); \(\sqrt{-1}\). Kreuzen Sie die beiden rationalen Zahlen an.",
+        optionen=r'["\\(-\\frac{1}{2}\\)", "\\(\\frac{\\pi}{5}\\)", "\\(3{,}\\dot{5}\\)", "\\(\\sqrt{3}\\)", "\\(\\sqrt{-1}\\)"]',
+        loesung=r'["\\(-\\frac{1}{2}\\)", "\\(3{,}\\dot{5}\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o2)
+
+    ag_1_1_o3 = Aufgabe(
+        kennung="ag_1_1_o3",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für zwei ganze Zahlen \(a\), \(b\) mit \(a < 0\) und \(b < 0\) gilt: \(b = 2 \cdot a\). Welche der nachstehenden Berechnungen haben stets eine natürliche Zahl als Ergebnis? Kreuzen Sie die beiden zutreffenden Berechnungen an!",
+        optionen=r'["\\(a + b\\)", "\\(b : a\\)", "\\(a : b\\)", "\\(a \\cdot b\\)", "\\(b - a\\)"]',
+        loesung=r'["\\(b : a\\)", "\\(a \\cdot b\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o3)
+
+    ag_1_1_o4 = Aufgabe(
+        kennung="ag_1_1_o4",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben sind zwei natürliche Zahlen \(a\) und \(b\), wobei gilt: \(b \neq 0\). Kreuzen Sie die beiden Ausdrücke an, die auf jeden Fall eine natürliche Zahl als Ergebnis liefern.",
+        optionen=r'["\\(a + b\\)", "\\(a - b\\)", "\\(\\frac{a}{b}\\)", "\\(a \\cdot b\\)", "\\(\\sqrt[b]{b}\\)"]',
+        loesung=r'["\\(a + b\\)", "\\(a \\cdot b\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o4)
+
+    ag_1_1_o5 = Aufgabe(
+        kennung="ag_1_1_o5",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für die von null verschiedenen ganzen Zahlen \(a\) und \(b\) gilt: \(a = -4 \cdot b\). Kreuzen Sie die beiden Terme an, die in jedem Fall eine natürliche Zahl ergeben.",
+        optionen=r'["\\(a - b\\)", "\\(\\sqrt{-\\frac{a}{b}}\\)", "\\(a + b\\)", "\\(\\left(-a - b\\right)^2\\)", "\\(a \\cdot b\\)"]',
+        loesung=r'["\\(\\sqrt{-\\frac{a}{b}}\\)", "\\(\\left(-a - b\\right)^2\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o5)
+
+    ag_1_1_o6 = Aufgabe(
+        kennung="ag_1_1_o6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die Menge \(A = \{x \in \mathbb{N} \mid 1 < x < 8\}\) ist eine Teilmenge der natürlichen Zahlen und die Menge \(B = \{x \in \mathbb{Q} \mid 1 < x < 8\}\) ist eine Teilmenge der rationalen Zahlen. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Beide Mengen \\(A\\) und \\(B\\) enthalten rationale Zahlen.", "Die Menge \\(B\\) ist eine Teilmenge der Menge \\(A\\).", "Die zwei Mengen \\(A\\) und \\(B\\) enthalten gleich viele Zahlen.", "Die Menge \\(A\\) enthält genau 6 Zahlen, die auch in der Menge \\(B\\) enthalten sind.", "Beide Mengen \\(A\\) und \\(B\\) enthalten Zahlen, die größer als 7 sind."]',
+        loesung=r'["Beide Mengen \\(A\\) und \\(B\\) enthalten rationale Zahlen.", "Die Menge \\(A\\) enthält genau 6 Zahlen, die auch in der Menge \\(B\\) enthalten sind."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o6)
+
+    ag_1_1_o7 = Aufgabe(
+        kennung="ag_1_1_o7",
+        typ="lueckentext",
+        aufgabenstellung=r"Gegeben sind zwei natürliche Zahlen, \(a\) und \(b\), mit \(b > a\). Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "In jedem Fall ist \\(a - b\\) eine [[1]] und \\(b - a\\) eine [[2]].", "luecken": [["natürliche Zahl", "rationale, aber keine natürliche Zahl", "rationale, aber keine ganze Zahl"], ["natürliche Zahl", "ganze, aber keine natürliche Zahl", "rationale, aber keine natürliche Zahl"]]}',
+        loesung=r'["rationale, aber keine natürliche Zahl", "natürliche Zahl"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o7)
+
+    ag_1_1_o8 = Aufgabe(
+        kennung="ag_1_1_o8",
+        typ="mc_2aus5",
+        aufgabenstellung="Gegeben sind Aussagen zu Zahlen. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Die Zahl \\(-\\frac{1}{3}\\) liegt in \\(\\mathbb{Z}\\), aber nicht in \\(\\mathbb{N}\\).", "Die Zahl \\(\\sqrt{-4}\\) liegt in \\(\\mathbb{C}\\).", "Die Zahl \\(0{,}\\dot{9}\\) liegt in \\(\\mathbb{R}\\), aber nicht in \\(\\mathbb{Q}\\).", "Die Zahl \\(\\pi\\) liegt in \\(\\mathbb{R}\\).", "Die Zahl \\(-\\sqrt{7}\\) liegt nicht in \\(\\mathbb{R}\\)."]',
+        loesung=r'["Die Zahl \\(\\sqrt{-4}\\) liegt in \\(\\mathbb{C}\\).", "Die Zahl \\(\\pi\\) liegt in \\(\\mathbb{R}\\)."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o8)
+
+    ag_1_1_o9 = Aufgabe(
+        kennung="ag_1_1_o9",
+        typ="mc_2aus5",
+        aufgabenstellung="Gegeben sind fünf Aussagen zu Zahlen und Zahlenmengen. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["\\(\\sqrt{\\frac{9}{2}}\\) ist eine rationale Zahl.", "\\(-\\sqrt{100}\\) ist eine ganze Zahl.", "\\(\\sqrt{15}\\) ist eine endliche, nichtperiodische Dezimalzahl.", "Jede rationale Zahl ist auch eine reelle Zahl.", "\\(\\sqrt{-4}\\) ist eine reelle Zahl."]',
+        loesung=r'["\\(-\\sqrt{100}\\) ist eine ganze Zahl.", "Jede rationale Zahl ist auch eine reelle Zahl."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o9)
+
+    ag_1_1_o10 = Aufgabe(
+        kennung="ag_1_1_o10",
+        typ="mc_2aus5",
+        aufgabenstellung="Nachstehend sind Aussagen über Zahlen und Zahlenmengen angeführt. Kreuzen Sie die beiden zutreffenden Aussagen an!",
+        optionen=r'["Es gibt mindestens eine Zahl, die in \\(\\mathbb{N}\\) enthalten ist, nicht aber in \\(\\mathbb{Z}\\).", "\\(-\\sqrt{9}\\) ist eine irrationale Zahl.", "Die Zahl 3 ist ein Element der Menge \\(\\mathbb{Q}\\).", "\\(\\sqrt{-2}\\) ist in \\(\\mathbb{C}\\) enthalten, nicht aber in \\(\\mathbb{R}\\).", "Die periodische Zahl \\(1{,}\\dot{5}\\) ist in \\(\\mathbb{R}\\) enthalten, nicht aber in \\(\\mathbb{Q}\\)."]',
+        loesung=r'["Die Zahl 3 ist ein Element der Menge \\(\\mathbb{Q}\\).", "\\(\\sqrt{-2}\\) ist in \\(\\mathbb{C}\\) enthalten, nicht aber in \\(\\mathbb{R}\\)."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o10)
+
+    ag_1_1_o11 = Aufgabe(
+        kennung="ag_1_1_o11",
+        typ="mc_2aus5",
+        aufgabenstellung="Gegeben sind fünf Aussagen zu Zahlen und Zahlenmengen. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["\\(\\sqrt{\\frac{9}{2}}\\) ist eine rationale Zahl.", "\\(-\\sqrt{100}\\) ist eine ganze Zahl.", "\\(\\sqrt{15}\\) hat eine endliche Dezimaldarstellung.", "\\(\\sqrt{2}\\) ist eine rationale Zahl.", "\\(-4\\) ist kein Quadrat einer reellen Zahl."]',
+        loesung=r'["\\(-\\sqrt{100}\\) ist eine ganze Zahl.", "\\(-4\\) ist kein Quadrat einer reellen Zahl."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o11)
+
+    ag_1_1_o12 = Aufgabe(
+        kennung="ag_1_1_o12",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für Zahlen gibt es verschiedene Darstellungsmöglichkeiten. So ist etwa \(\frac{1}{2} = 0{,}5\) als endliche Dezimalzahl oder \(\frac{1}{6} = 0{,}1\dot{6}\) als periodische Dezimalzahl darstellbar. Unten stehend sind Aussagen zu Darstellungsmöglichkeiten verschiedener Zahlen gegeben. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Jede rationale Zahl lässt sich als endliche Dezimalzahl oder als periodische Dezimalzahl darstellen.", "Jede reelle Zahl kann als Bruch zweier ganzer Zahlen dargestellt werden.", "Jeder Bruch zweier ganzer Zahlen kann als endliche Dezimalzahl dargestellt werden.", "Es gibt rationale Zahlen, die man nicht als Bruch zweier ganzer Zahlen darstellen kann.", "Es gibt Quadratwurzeln natürlicher Zahlen, die nicht als Bruch zweier ganzer Zahlen dargestellt werden können."]',
+        loesung=r'["Jede rationale Zahl lässt sich als endliche Dezimalzahl oder als periodische Dezimalzahl darstellen.", "Es gibt Quadratwurzeln natürlicher Zahlen, die nicht als Bruch zweier ganzer Zahlen dargestellt werden können."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o12)
+
+    ag_1_1_o13 = Aufgabe(
+        kennung="ag_1_1_o13",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben sind die Mengen \(A = \{x \in \mathbb{R} \mid -1 < x < 0\}\) und \(B = \{y \in \mathbb{Q} \mid -1 < y < 0\}\). Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["\\(A\\) und \\(B\\) enthalten jeweils ganze Zahlen.", "Die Summe zweier Elemente aus \\(B\\) liegt in jedem Fall in \\(A\\).", "Jedes Element von \\(B\\) ist auch Element von \\(A\\).", "Das Produkt zweier Elemente aus \\(B\\) liegt in jedem Fall in \\(A\\).", "\\(A\\) und \\(B\\) sind jeweils eine Teilmenge der komplexen Zahlen."]',
+        loesung=r'["Jedes Element von \\(B\\) ist auch Element von \\(A\\).", "\\(A\\) und \\(B\\) sind jeweils eine Teilmenge der komplexen Zahlen."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o13)
+
+    ag_1_1_o14 = Aufgabe(
+        kennung="ag_1_1_o14",
+        typ="mc_2aus5",
+        aufgabenstellung="Nachstehend sind Aussagen über Zahlenmengen angeführt. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Die Menge der ganzen Zahlen ist eine Teilmenge der Menge der natürlichen Zahlen.", "Die Menge der rationalen Zahlen enthält alle ganzen Zahlen.", "Die Menge der rationalen Zahlen enthält alle reellen Zahlen.", "Die Menge der komplexen Zahlen ist eine Teilmenge der Menge der reellen Zahlen.", "Alle irrationalen Zahlen sind in der Menge der reellen Zahlen enthalten."]',
+        loesung=r'["Die Menge der rationalen Zahlen enthält alle ganzen Zahlen.", "Alle irrationalen Zahlen sind in der Menge der reellen Zahlen enthalten."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o14)
+
+    ag_1_1_o15 = Aufgabe(
+        kennung="ag_1_1_o15",
+        typ="zuordnung",
+        aufgabenstellung="Im Folgenden sind vier Zahlenmengen und sechs Zahlen angegeben. Ordnen Sie den vier Zahlenmengen jeweils diejenige Zahl aus A bis F zu, die in dieser Zahlenmenge enthalten ist.",
+        optionen=r'{"links": ["\\(\\mathbb{N}\\)", "\\(\\mathbb{Z} \\setminus \\mathbb{N}\\)", "\\(\\mathbb{Q} \\setminus \\mathbb{Z}\\)", "\\(\\mathbb{C} \\setminus \\mathbb{R}\\)"], "rechts": ["\\(\\sqrt{7}\\)", "\\(\\frac{\\pi}{4}\\)", "\\(\\frac{20}{5}\\)", "\\(-\\sqrt{169}\\)", "\\(2 \\cdot i\\)", "\\(1{,}\\dot{4}\\)"]}',
+        loesung=r'["C", "D", "F", "E"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o15)
+
+    ag_1_1_o16 = Aufgabe(
+        kennung="ag_1_1_o16",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Untenstehend werden Aussagen über Zahlen aus den Zahlenmengen \(\mathbb{N}\), \(\mathbb{Z}\), \(\mathbb{Q}\), \(\mathbb{R}\) und \(\mathbb{C}\) getroffen. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Jede reelle Zahl ist eine rationale Zahl.", "Jede natürliche Zahl ist eine rationale Zahl.", "Jede ganze Zahl ist eine reelle Zahl.", "Jede rationale Zahl ist eine ganze Zahl.", "Jede komplexe Zahl ist eine reelle Zahl."]',
+        loesung=r'["Jede natürliche Zahl ist eine rationale Zahl.", "Jede ganze Zahl ist eine reelle Zahl."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o16)
+
+    ag_1_1_o17 = Aufgabe(
+        kennung="ag_1_1_o17",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Nachstehend sind Aussagen über Zahlen aus den Mengen \(\mathbb{Z}\), \(\mathbb{Q}\), \(\mathbb{R}\) und \(\mathbb{C}\) angeführt. Kreuzen Sie die beiden zutreffenden Aussagen an!",
+        optionen=r'["Irrationale Zahlen lassen sich in der Form \\(\\frac{a}{b}\\) mit \\(a, b \\in \\mathbb{Z}\\) und \\(b \\neq 0\\) darstellen.", "Jede rationale Zahl kann in endlicher oder periodischer Dezimalschreibweise geschrieben werden.", "Jede Bruchzahl ist eine komplexe Zahl.", "Die Menge der rationalen Zahlen besteht ausschließlich aus positiven Bruchzahlen.", "Jede reelle Zahl ist auch eine rationale Zahl."]',
+        loesung=r'["Jede rationale Zahl kann in endlicher oder periodischer Dezimalschreibweise geschrieben werden.", "Jede Bruchzahl ist eine komplexe Zahl."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o17)
+
+    ag_1_1_o18 = Aufgabe(
+        kennung="ag_1_1_o18",
+        typ="mc_2aus5",
+        aufgabenstellung="Zwischen Zahlenmengen bestehen bestimmte Beziehungen. Kreuzen Sie die beiden wahren Aussagen an.",
+        optionen=r'["\\(\\mathbb{Z}^+ \\subseteq \\mathbb{N}\\)", "\\(\\mathbb{C} \\subseteq \\mathbb{Z}\\)", "\\(\\mathbb{N} \\subseteq \\mathbb{R}^-\\)", "\\(\\mathbb{R}^+ \\subseteq \\mathbb{Q}\\)", "\\(\\mathbb{Q} \\subseteq \\mathbb{C}\\)"]',
+        loesung=r'["\\(\\mathbb{Z}^+ \\subseteq \\mathbb{N}\\)", "\\(\\mathbb{Q} \\subseteq \\mathbb{C}\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_o18)
+
+
+    # ===============================================================
+    # AG 1.2 | Originalaufgaben aus dem Aufgabenpool (Typ 1)
+    # Quelle: Bundesministerium für Bildung, CC BY 4.0
+    # ===============================================================
+
+    ag_1_2_o1 = Aufgabe(
+        kennung="ag_1_2_o1",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Gegeben sind sechs Terme über der Grundmenge \(\mathbb{R}\). Für einen dieser Terme ist die Menge \(D = \mathbb{R} \setminus \{1\}\) die größtmögliche Definitionsmenge. Kreuzen Sie den zutreffenden Term an.",
+        optionen=r'["\\(\\frac{1}{x + 1}\\)", "\\(\\sqrt{x^{-1}}\\)", "\\(\\sqrt{x - 1}\\)", "\\(\\frac{1}{x - 1}\\)", "\\(x - 1\\)", "\\(\\frac{1}{x}\\)"]',
+        loesung=r"\(\frac{1}{x - 1}\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o1)
+
+    ag_1_2_o2 = Aufgabe(
+        kennung="ag_1_2_o2",
+        typ="zuordnung",
+        aufgabenstellung=r"Gegeben sind vier Terme über der Grundmenge \(\mathbb{R}\). Ordnen Sie diesen vier Termen jeweils die größtmögliche Definitionsmenge aus A bis F zu.",
+        optionen=r'{"links": ["\\(\\sqrt{x} - 1\\)", "\\(\\sqrt{x - 1}\\)", "\\(\\frac{x}{x - 1}\\)", "\\(\\frac{x}{-x - 1}\\)"], "rechts": ["\\(\\mathbb{R} \\setminus \\{-1\\}\\)", "\\([-1; \\infty)\\)", "\\(\\mathbb{R} \\setminus \\{0\\}\\)", "\\([0; \\infty)\\)", "\\(\\mathbb{R} \\setminus \\{1\\}\\)", "\\([1; \\infty)\\)"]}',
+        loesung=r'["D", "F", "E", "A"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o2)
+
+    ag_1_2_o3 = Aufgabe(
+        kennung="ag_1_2_o3",
+        typ="zuordnung",
+        aufgabenstellung=r"Es sind vier Terme und sechs Mengen (A bis F) gegeben. Ordnen Sie den vier Termen jeweils die entsprechende größtmögliche Definitionsmenge \(D_A\), \(D_B\), …, \(D_F\) in der Menge der reellen Zahlen zu!",
+        optionen=r'{"links": ["\\(\\ln(x + 1)\\)", "\\(\\sqrt{1 - x}\\)", "\\(\\frac{2 \\cdot x}{x \\cdot (x + 1)^2}\\)", "\\(\\frac{2 \\cdot x}{x^2 + 1}\\)"], "rechts": ["\\(D_A = \\mathbb{R}\\)", "\\(D_B = (1; \\infty)\\)", "\\(D_C = (-1; \\infty)\\)", "\\(D_D = \\mathbb{R} \\setminus \\{-1; 0\\}\\)", "\\(D_E = (-\\infty; 1)\\)", "\\(D_F = (-\\infty; 1]\\)"]}',
+        loesung=r'["C", "F", "D", "A"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o3)
+
+    ag_1_2_o4 = Aufgabe(
+        kennung="ag_1_2_o4",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben sind fünf Gleichungen in der Unbekannten \(x\). Kreuzen Sie die beiden Gleichungen an, die keine reelle Lösung haben.",
+        optionen=r'["\\(2 \\cdot x = 2 \\cdot x + 1\\)", "\\(x = 2 \\cdot x\\)", "\\(x^2 + 1 = 0\\)", "\\(x^2 = -x\\)", "\\(x^3 = -1\\)"]',
+        loesung=r'["\\(2 \\cdot x = 2 \\cdot x + 1\\)", "\\(x^2 + 1 = 0\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o4)
+
+    ag_1_2_o5 = Aufgabe(
+        kennung="ag_1_2_o5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Nachstehend ist eine Gleichung in \(x \in \mathbb{R}\) gegeben: \(\sqrt{2 \cdot x - 6} = a\) mit \(a \in \mathbb{R}_0^+\). Kreuzen Sie dasjenige Intervall an, das für alle Werte von \(a \in \mathbb{R}_0^+\) die Lösung der gegebenen Gleichung enthält.",
+        optionen=r'["\\((-\\infty; -3]\\)", "\\([3; \\infty)\\)", "\\([-3; 0)\\)", "\\([0; 3)\\)", "\\([-6; -3)\\)", "\\([3; 6]\\)"]',
+        loesung=r"\([3; \infty)\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o5)
+
+    ag_1_2_o6 = Aufgabe(
+        kennung="ag_1_2_o6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben ist der Term \(x^{\frac{5}{3}}\) mit \(x > 0\). Welche der nachstehend angeführten Terme sind zum gegebenen Term \(x^{\frac{5}{3}}\) äquivalent? Kreuzen Sie die beiden zutreffenden Terme an!",
+        optionen=r'["\\(\\frac{1}{x^{\\frac{5}{3}}}\\)", "\\(\\sqrt[3]{x^5}\\)", "\\(x^{-\\frac{3}{5}}\\)", "\\(\\sqrt[5]{x^3}\\)", "\\(x \\cdot \\sqrt[3]{x^2}\\)"]',
+        loesung=r'["\\(\\sqrt[3]{x^5}\\)", "\\(x \\cdot \\sqrt[3]{x^2}\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o6)
+
+    ag_1_2_o7 = Aufgabe(
+        kennung="ag_1_2_o7",
+        typ="mc_2aus5",
+        aufgabenstellung="Nachstehend sind Aussagen über rationale Zahlen gegeben. Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Für alle rationalen Zahlen \\(a\\) und \\(b\\) gilt: \\(a + b \\geq 0\\).", "Zu jeder rationalen Zahl \\(a\\) gibt es eine rationale Zahl \\(b\\) so, dass gilt: \\(a + b = 0\\).", "Es gibt rationale Zahlen \\(a\\) und \\(b\\) mit \\(a \\cdot b < b\\).", "Wenn von den beiden rationalen Zahlen \\(a\\) und \\(b\\), \\(b \\neq 0\\), genau eine positiv ist, dann ist der Quotient \\(\\frac{a}{b}\\) auf jeden Fall positiv.", "Wenn von den beiden rationalen Zahlen \\(a\\) und \\(b\\) mindestens eine negativ ist, dann ist das Produkt \\(a \\cdot b\\) auf jeden Fall negativ."]',
+        loesung=r'["Zu jeder rationalen Zahl \\(a\\) gibt es eine rationale Zahl \\(b\\) so, dass gilt: \\(a + b = 0\\).", "Es gibt rationale Zahlen \\(a\\) und \\(b\\) mit \\(a \\cdot b < b\\)."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o7)
+
+    ag_1_2_o8 = Aufgabe(
+        kennung="ag_1_2_o8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für \(a, b \in \mathbb{R}\) gilt der Zusammenhang \(a \cdot b = 1\). Zwei der fünf nachstehenden Aussagen treffen in jedem Fall zu. Kreuzen Sie die beiden zutreffenden Aussagen an!",
+        optionen=r'["Wenn \\(a\\) kleiner als null ist, dann ist auch \\(b\\) kleiner als null.", "Die Vorzeichen von \\(a\\) und \\(b\\) können unterschiedlich sein.", "Für jedes \\(n \\in \\mathbb{N}\\) gilt: \\((a - n) \\cdot (b + n) = 1\\).", "Für jedes \\(n \\in \\mathbb{N} \\setminus \\{0\\}\\) gilt: \\((a \\cdot n) \\cdot \\left(\\frac{b}{n}\\right) = 1\\).", "Es gilt: \\(a \\neq b\\)."]',
+        loesung=r'["Wenn \\(a\\) kleiner als null ist, dann ist auch \\(b\\) kleiner als null.", "Für jedes \\(n \\in \\mathbb{N} \\setminus \\{0\\}\\) gilt: \\((a \\cdot n) \\cdot \\left(\\frac{b}{n}\\right) = 1\\)."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o8)
+
+    ag_1_2_o9 = Aufgabe(
+        kennung="ag_1_2_o9",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(\frac{x}{2} - 4 = 3\) in \(x \in \mathbb{R}\). Kreuzen Sie die beiden nachstehenden Gleichungen in \(x \in \mathbb{R}\) an, die zur gegebenen Gleichung äquivalent sind.",
+        optionen=r'["\\(x - 4 = 6\\)", "\\(\\frac{x}{2} = -1\\)", "\\(\\frac{x}{2} - 3 = 4\\)", "\\(\\frac{x - 8}{2} = 3\\)", "\\(\\left(\\frac{x}{2} - 4\\right)^2 = 9\\)"]',
+        loesung=r'["\\(\\frac{x}{2} - 3 = 4\\)", "\\(\\frac{x - 8}{2} = 3\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_o9)
+
+
+    # ===============================================================
+    # AG 2.1 | Originalaufgaben aus dem Aufgabenpool (Typ 1)
+    # Quelle: Bundesministerium für Bildung, CC BY 4.0
+    # ===============================================================
+
+    ag_2_1_o1 = Aufgabe(
+        kennung="ag_2_1_o1",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für die Anzahl \(x\) der in einem Betrieb angestellten Frauen und die Anzahl \(y\) der im selben Betrieb angestellten Männer kann man folgende Aussagen machen: Die Anzahl der in diesem Betrieb angestellten Männer ist um 94 größer als jene der Frauen. Es sind dreimal so viele Männer wie Frauen im Betrieb angestellt. Kreuzen Sie die beiden Gleichungen an, die die oben angeführten Aussagen über die Anzahl der Angestellten mathematisch korrekt wiedergeben!",
+        optionen=r'["\\(x - y = 94\\)", "\\(3 \\cdot x = 94\\)", "\\(3 \\cdot x = y\\)", "\\(3 \\cdot y = x\\)", "\\(y - x = 94\\)"]',
+        loesung=r'["\\(3 \\cdot x = y\\)", "\\(y - x = 94\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_o1)
+
+    ag_2_1_o2 = Aufgabe(
+        kennung="ag_2_1_o2",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Die Variable \(F\) bezeichnet die Anzahl der weiblichen Passagiere in einem Autobus, \(M\) bezeichnet die Anzahl der männlichen Passagiere in diesem Autobus. Zusammen mit dem Lenker (männlich) sind doppelt so viele Männer wie Frauen in diesem Autobus. (Der Lenker wird nicht bei den Passagieren mitgezählt.) Kreuzen Sie diejenige Gleichung an, die den Zusammenhang zwischen der Anzahl der Frauen und der Anzahl der Männer in diesem Autobus richtig beschreibt!",
+        optionen=r'["\\(2 \\cdot (M + 1) = F\\)", "\\(M + 1 = 2 \\cdot F\\)", "\\(F = 2 \\cdot M + 1\\)", "\\(F + 1 = 2 \\cdot M\\)", "\\(M - 1 = 2 \\cdot F\\)", "\\(2 \\cdot F = M\\)"]',
+        loesung=r"\(M + 1 = 2 \cdot F\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_o2)
+
+    ag_2_1_o3 = Aufgabe(
+        kennung="ag_2_1_o3",
+        typ="zuordnung",
+        aufgabenstellung=r"Viele Zusammenhänge können in der Mathematik durch Gleichungen beschrieben werden. Ordnen Sie den vier Beschreibungen eines möglichen Zusammenhangs zweier Zahlen \(a\) und \(b\) mit \(a, b \in \mathbb{R}^+\) jeweils die entsprechende Gleichung (aus A bis F) zu!",
+        optionen=r'{"links": ["\\(a\\) ist halb so groß wie \\(b\\).", "\\(b\\) ist 2 % von \\(a\\).", "\\(a\\) ist um 2 % größer als \\(b\\).", "\\(b\\) ist um 2 % kleiner als \\(a\\)."], "rechts": ["\\(2 \\cdot a = b\\)", "\\(2 \\cdot b = a\\)", "\\(a = 1{,}02 \\cdot b\\)", "\\(b = 0{,}02 \\cdot a\\)", "\\(1{,}2 \\cdot b = a\\)", "\\(b = 0{,}98 \\cdot a\\)"]}',
+        loesung=r'["A", "D", "C", "F"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_o3)
+    
+    ag_2_1_o4 = Aufgabe(
+        kennung="ag_2_1_o4",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Gegeben ist der Term \(\left(a^4 \cdot b^{-5} \cdot c\right)^{-3}\). Kreuzen Sie die beiden Terme an, die zum gegebenen Term äquivalent sind.",
+        optionen=r'["\\(a \\cdot b^{-8} \\cdot c^{-2}\\)", "\\(\\frac{b^{15}}{a^{12} \\cdot c^3}\\)", "\\(\\left(\\frac{b^8 \\cdot c^2}{a}\\right)^{-1}\\)", "\\(\\left(\\frac{a^4 \\cdot c}{b^5}\\right)^{-3}\\)", "\\(a^{-12} \\cdot b^{-8} \\cdot c^{-3}\\)"]',
+        loesung=r'["\\(\\frac{b^{15}}{a^{12} \\cdot c^3}\\)", "\\(\\left(\\frac{a^4 \\cdot c}{b^5}\\right)^{-3}\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_o4)
+
+    ag_2_1_o5 = Aufgabe(
+        kennung="ag_2_1_o5",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Der Preis eines bestimmten Produkts beträgt \(a\) Euro. Dieser Preis wird 2-mal hintereinander jeweils um \(p\ \%\) reduziert. Danach beträgt der Preis dieses Produkts \(b\) Euro. Kreuzen Sie die auf jeden Fall zutreffende Formel zur Berechnung von \(b\) an.",
+        optionen=r'["\\(b = a \\cdot \\left(1 - \\frac{p}{100}\\right)^2\\)", "\\(b = a - 2 \\cdot a \\cdot \\frac{p}{100}\\)", "\\(b = a - a \\cdot \\left(1 - \\frac{p}{100}\\right)^2\\)", "\\(b = a - 2 \\cdot a \\cdot p\\)", "\\(b = a \\cdot (1 - p)^2\\)", "\\(b = a - \\left(a \\cdot \\frac{p}{100}\\right)^2\\)"]',
+        loesung=r"\(b = a \cdot \left(1 - \frac{p}{100}\right)^2\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_o5)
+
+    ag_2_1_o6 = Aufgabe(
+        kennung="ag_2_1_o6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die nachstehende Abbildung zeigt ein Trapez. Kreuzen Sie die beiden Formeln an, mit denen der Flächeninhalt \(A\) dieses Trapezes berechnet werden kann.",
+        bild="ag_2_1_o6.png",
+        optionen=r'["\\(A = \\frac{1}{2} \\cdot (a + c) \\cdot b\\)", "\\(A = b \\cdot c + \\frac{(a - c) \\cdot b}{2}\\)", "\\(A = 0{,}5 \\cdot a \\cdot b - c\\)", "\\(A = 0{,}5 \\cdot a \\cdot b - (a + c) \\cdot b\\)", "\\(A = \\frac{1}{2} \\cdot a \\cdot b + b \\cdot c\\)"]',
+        loesung=r'["\\(A = \\frac{1}{2} \\cdot (a + c) \\cdot b\\)", "\\(A = b \\cdot c + \\frac{(a - c) \\cdot b}{2}\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_o6)
+
+    ag_2_1_o7 = Aufgabe(
+        kennung="ag_2_1_o7",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Nachstehend sind fünf Terme mit \(a \in \mathbb{R}\) und \(a < 0\) gegeben. Kreuzen Sie die beiden Terme an, deren Wert auf jeden Fall positiv ist.",
+        optionen=r'["\\(\\frac{a - 1}{a}\\)", "\\(\\frac{1 - 2 \\cdot a}{a}\\)", "\\(\\frac{a}{1 - a}\\)", "\\(a^2 - 1\\)", "\\(-a\\)"]',
+        loesung=r'["\\(\\frac{a - 1}{a}\\)", "\\(-a\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_o7)
+
+    ag_2_1_o8 = Aufgabe(
+        kennung="ag_2_1_o8",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Ein bestimmter Obsthändler verkauft Äpfel und Marillen. Der Preis für 1 kg Äpfel beträgt \(a\) Euro, der Preis für 1 kg Marillen beträgt \(m\) Euro (\(a, m \in \mathbb{R}^+\)). Es gilt: 1 kg Marillen kostet um 80 % mehr als 1 kg Äpfel. 1 kg Marillen kostet um 1,40 Euro mehr als 1 kg Äpfel. Kreuzen Sie die beiden zutreffenden Gleichungen an.",
+        optionen=r'["\\(a \\cdot 0{,}8 = m\\)", "\\(a + 1{,}8 = m\\)", "\\(a = m - 1{,}4\\)", "\\(a = \\frac{m}{1{,}4}\\)", "\\(\\frac{m}{a} = 1{,}8\\)"]',
+        loesung=r'["\\(a = m - 1{,}4\\)", "\\(\\frac{m}{a} = 1{,}8\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_o8)
+    
+    
+    # ===============================================================
+    # AG 2.2 | Originalaufgaben aus dem Aufgabenpool (Typ 1)
+    # Quelle: Bundesministerium für Bildung, CC BY 4.0
+    # ===============================================================
+
+    ag_2_2_o1 = Aufgabe(
+        kennung="ag_2_2_o1",
+        typ="lueckentext",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(a \cdot x - 5 = 10\) in \(x \in \mathbb{R}\) mit dem Parameter \(a \in \mathbb{R}\). Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Wenn [[1]] ist, dann hat die Gleichung [[2]].", "luecken": [["\\(a > 0\\)", "\\(a = 0\\)", "\\(a < 0\\)"], ["keine reelle Lösung", "zwei reelle Lösungen", "unendlich viele Lösungen"]]}',
+        loesung=r'["\\(a = 0\\)", "keine reelle Lösung"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_o1)
+
+    ag_2_2_o2 = Aufgabe(
+        kennung="ag_2_2_o2",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Ein Rudel von Löwen besteht aus Männchen und Weibchen. Die Anzahl der Männchen in diesem Rudel wird mit \(m\) bezeichnet, jene der Weibchen mit \(w\). Die beiden nachstehenden Gleichungen enthalten Informationen über dieses Rudel: \(m + w = 21\) und \(4 \cdot m + 1 = w\). Kreuzen Sie die beiden Aussagen an, die auf dieses Rudel zutreffen.",
+        optionen=r'["In diesem Rudel sind mehr Männchen als Weibchen.", "Die Anzahl der Weibchen ist mehr als viermal so groß wie die Anzahl der Männchen.", "Die Anzahl der Männchen ist um 1 kleiner als die Anzahl der Weibchen.", "Insgesamt sind mehr als 20 Löwen (Männchen und Weibchen) in diesem Rudel.", "Das Vierfache der Anzahl der Männchen ist um 1 größer als die Anzahl der Weibchen."]',
+        loesung=r'["Die Anzahl der Weibchen ist mehr als viermal so groß wie die Anzahl der Männchen.", "Insgesamt sind mehr als 20 Löwen (Männchen und Weibchen) in diesem Rudel."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_o2)
+
+    ag_2_2_o3 = Aufgabe(
+        kennung="ag_2_2_o3",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Die Schule von Alexander und die Schule von Bernhard sind durch eine 13 km lange geradlinige Straße verbunden. An einem bestimmten Tag fahren beide von ihrer jeweiligen Schule aus mit dem Fahrrad entlang dieser Straße einander entgegen. Sie starten zu unterschiedlichen Zeitpunkten und begegnen einander \(t\) Stunden nach der Abfahrt von Alexander. Bis zu ihrer Begegnung gilt: Alexander fährt mit einer durchschnittlichen Geschwindigkeit von 18 km/h, Bernhard fährt mit einer durchschnittlichen Geschwindigkeit von 24 km/h. Im gegebenen Kontext wird die nachstehende Gleichung aufgestellt und gelöst: \(18 \cdot t + 24 \cdot \left(t - \frac{1}{3}\right) = 13\) mit \(t = \frac{1}{2}\). Kreuzen Sie die beiden Aussagen an, die im gegebenen Kontext unter Beachtung der obigen Gleichung und deren Lösung zutreffend sind.",
+        optionen=r'["Alexander fährt um 10 Minuten später ab als Bernhard.", "Alexander ist bis zur Begegnung mit Bernhard 30 Minuten unterwegs.", "Bernhard ist bis zur Begegnung mit Alexander 20 Minuten unterwegs.", "Alexander legt bis zur Begegnung mit Bernhard 9 km zurück.", "Bei ihrer Begegnung sind die beiden von Bernhards Schule weiter entfernt als von Alexanders Schule."]',
+        loesung=r'["Alexander ist bis zur Begegnung mit Bernhard 30 Minuten unterwegs.", "Alexander legt bis zur Begegnung mit Bernhard 9 km zurück."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_o3)
+
+    ag_2_2_o4 = Aufgabe(
+        kennung="ag_2_2_o4",
+        typ="mc_2aus5",
+        aufgabenstellung=r"An einer bestimmten allgemeinbildenden höheren Schule (AHS) beschließen gegen Ende der 8. Schulstufe \(k\) Schüler/innen, an dieser Schule die Oberstufe zu besuchen. Alle übrigen \(m\) Schüler/innen beschließen, an eine berufsbildende höhere Schule (BHS) zu wechseln. Dabei gilt: Ein Drittel der Schüler/innen dieser 8. Schulstufe wechselt an eine BHS. Die Anzahl derjenigen Schüler/innen, die an dieser Schule die Oberstufe besuchen, ist um 47 größer als die Anzahl derer, die an eine BHS wechseln. Kreuzen Sie die beiden zutreffenden Gleichungen an.",
+        optionen=r'["\\(k + m = 3 \\cdot m\\)", "\\(k = 2 \\cdot m - 47\\)", "\\(m = k - 47\\)", "\\(k = 3 \\cdot m\\)", "\\(3 \\cdot k - m = 47\\)"]',
+        loesung=r'["\\(k + m = 3 \\cdot m\\)", "\\(m = k - 47\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_o4)
+    
+    
+    # ===============================================================
+    # AG 2.3 | Originalaufgaben aus dem Aufgabenpool (Typ 1)
+    # Quelle: Bundesministerium für Bildung, CC BY 4.0
+    # ===============================================================
+
+    ag_2_3_o1 = Aufgabe(
+        kennung="ag_2_3_o1",
+        typ="lueckentext",
+        aufgabenstellung=r"Eine Gleichung, die man auf die Form \(a \cdot x^2 + b \cdot x + c = 0\) mit \(a, b, c \in \mathbb{R}\) und \(a \neq 0\) umformen kann, nennt man quadratische Gleichung in der Variablen \(x\) mit den Koeffizienten \(a\), \(b\), \(c\). Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!",
+        optionen=r'{"text": "Eine quadratische Gleichung der Form \\(a \\cdot x^2 + b \\cdot x + c = 0\\) mit [[1]] hat in jedem Fall [[2]].", "luecken": [["\\(a > 0\\) und \\(c > 0\\)", "\\(a > 0\\) und \\(c < 0\\)", "\\(a < 0\\) und \\(c < 0\\)"], ["zwei verschiedene reelle Lösungen", "genau eine reelle Lösung", "keine reelle Lösung"]]}',
+        loesung=r'["\\(a > 0\\) und \\(c < 0\\)", "zwei verschiedene reelle Lösungen"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o1)
+
+    ag_2_3_o2 = Aufgabe(
+        kennung="ag_2_3_o2",
+        typ="lueckentext",
+        aufgabenstellung=r"Die Anzahl der Lösungen der quadratischen Gleichung \(r x^2 + s x + t = 0\) in der Menge der reellen Zahlen hängt von den Koeffizienten \(r\), \(s\) und \(t\) ab. Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!",
+        optionen=r'{"text": "Die quadratische Gleichung \\(r x^2 + s x + t = 0\\) hat genau dann für alle \\(r \\neq 0\\); \\(r, s, t \\in \\mathbb{R}\\) [[1]], wenn [[2]] gilt.", "luecken": [["zwei reelle Lösungen", "keine reelle Lösung", "genau eine reelle Lösung"], ["\\(r^2 - 4st > 0\\)", "\\(t^2 = 4rs\\)", "\\(s^2 - 4rt > 0\\)"]]}',
+        loesung=r'["zwei reelle Lösungen", "\\(s^2 - 4rt > 0\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o2)
+
+    ag_2_3_o3 = Aufgabe(
+        kennung="ag_2_3_o3",
+        typ="lueckentext",
+        aufgabenstellung=r"Gegeben ist eine quadratische Gleichung der Form \(x^2 + p \cdot x + q = 0\) mit \(p, q \in \mathbb{R}\). Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine mathematisch korrekte Aussage entsteht!",
+        optionen=r'{"text": "Die quadratische Gleichung hat jedenfalls für \\(x\\) [[1]] in \\(\\mathbb{R}\\), wenn [[2]] gilt.", "luecken": [["keine Lösung", "genau eine Lösung", "zwei Lösungen"], ["\\(p \\neq 0\\) und \\(q < 0\\)", "\\(p = q\\)", "\\(p < 0\\) und \\(q > 0\\)"]]}',
+        loesung=r'["zwei Lösungen", "\\(p \\neq 0\\) und \\(q < 0\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o3)
+
+    ag_2_3_o4 = Aufgabe(
+        kennung="ag_2_3_o4",
+        typ="zuordnung",
+        aufgabenstellung=r"Gegeben ist die quadratische Gleichung \(x^2 + r \cdot x + s = 0\) in \(x \in \mathbb{R}\) mit \(r, s \in \mathbb{R}\). Ordnen Sie den vier Lösungsfällen jeweils diejenige Aussage über die Parameter \(r\) und \(s\) (aus A bis F) zu, bei der stets der jeweilige Lösungsfall vorliegt.",
+        optionen=r'{"links": ["Die quadratische Gleichung hat keine reelle Lösung.", "Die quadratische Gleichung hat nur eine reelle Lösung \\(x = -\\frac{r}{2}\\).", "Die quadratische Gleichung hat die reellen Lösungen \\(x_1 = 0\\) und \\(x_2 = -r\\).", "Die quadratische Gleichung hat die reellen Lösungen \\(x_1 = -\\sqrt{-s}\\) und \\(x_2 = \\sqrt{-s}\\)."], "rechts": ["\\(\\frac{r^2}{4} = s\\)", "\\(\\frac{r^2}{4} - s > 0\\) mit \\(r, s \\neq 0\\)", "\\(r \\in \\mathbb{R}\\), \\(s > 0\\)", "\\(r = 0\\), \\(s < 0\\)", "\\(r \\neq 0\\), \\(s = 0\\)", "\\(r = 0\\), \\(s > 0\\)"]}',
+        loesung=r'["F", "A", "E", "D"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o4)
+
+    ag_2_3_o5 = Aufgabe(
+        kennung="ag_2_3_o5",
+        typ="zuordnung",
+        aufgabenstellung="Quadratische Gleichungen können in der Menge der reellen Zahlen keine, genau eine oder zwei verschiedene Lösungen haben. Ordnen Sie jeder Lösungsmenge L die entsprechende quadratische Gleichung in der Menge der reellen Zahlen zu!",
+        optionen=r'{"links": ["\\(L = \\{\\}\\)", "\\(L = \\{-4; 4\\}\\)", "\\(L = \\{0; 4\\}\\)", "\\(L = \\{4\\}\\)"], "rechts": ["\\((x + 4)^2 = 0\\)", "\\((x - 4)^2 = 25\\)", "\\(x \\cdot (x - 4) = 0\\)", "\\(-x^2 = 16\\)", "\\(x^2 - 16 = 0\\)", "\\(x^2 - 8x + 16 = 0\\)"]}',
+        loesung=r'["D", "E", "C", "F"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o5)
+
+    ag_2_3_o6 = Aufgabe(
+        kennung="ag_2_3_o6",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Unten stehend sind fünf quadratische Gleichungen in der Variablen \(x\) mit \(a, b \in \mathbb{R}^+\) gegeben. Kreuzen Sie die beiden Gleichungen an, die keine reelle Lösung haben.",
+        optionen=r'["\\((x + a)^2 = b\\)", "\\(a \\cdot x^2 = b\\)", "\\(a \\cdot x^2 + b = 0\\)", "\\(x^2 + a \\cdot x = b\\)", "\\(x^2 + a = -b\\)"]',
+        loesung=r'["\\(a \\cdot x^2 + b = 0\\)", "\\(x^2 + a = -b\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o6)
+
+    ag_2_3_o7 = Aufgabe(
+        kennung="ag_2_3_o7",
+        typ="mc_1ausN",
+        aufgabenstellung=r"Der Graph der Polynomfunktion \(f\) mit \(f(x) = x^2 + p \cdot x + q\) berührt die \(x\)-Achse. Welcher Zusammenhang besteht dabei im Allgemeinen zwischen den Parametern \(p\) und \(q\)? Kreuzen Sie den zutreffenden mathematischen Ausdruck an!",
+        optionen=r'["\\(p = q\\)", "\\(-\\frac{p}{2} = q\\)", "\\(-p > 2 \\cdot q\\)", "\\(p^2 > 4 \\cdot q\\)", "\\(\\left(\\frac{p}{2}\\right)^2 = q\\)", "\\(\\frac{p^2}{4} < q\\)"]',
+        loesung=r"\(\left(\frac{p}{2}\right)^2 = q\)",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o7)
+
+    ag_2_3_o8 = Aufgabe(
+        kennung="ag_2_3_o8",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die quadratische Gleichung \((x - 7)^2 = 3 + c\) mit der Variablen \(x \in \mathbb{R}\) und dem Parameter \(c \in \mathbb{R}\). Geben Sie den Wert des Parameters \(c\) so an, dass diese quadratische Gleichung in \(\mathbb{R}\) genau eine Lösung hat!",
+        optionen=None,
+        loesung="-3",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o8)
+
+    ag_2_3_o9 = Aufgabe(
+        kennung="ag_2_3_o9",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die folgende quadratische Gleichung in der Unbekannten \(x\) über der Grundmenge \(\mathbb{R}\): \(4x^2 - d = 2\) mit \(d \in \mathbb{R}\). Geben Sie denjenigen Wert für \(d \in \mathbb{R}\) an, für den die Gleichung genau eine Lösung hat!",
+        optionen=None,
+        loesung="-2",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o9)
+
+    ag_2_3_o10 = Aufgabe(
+        kennung="ag_2_3_o10",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Gegeben ist die Gleichung \(a \cdot x^2 + 10 \cdot x + 25 = 0\) mit \(a \in \mathbb{R}\), \(a \neq 0\). Bestimmen Sie jene(n) Wert(e) von \(a\), für welche(n) die Gleichung genau eine reelle Lösung hat!",
+        optionen=None,
+        loesung="1",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_o10)    
+    
+    # ===============================================================
+    # AG 2.4 | Originalaufgaben aus dem Aufgabenpool (Typ 1)
+    # Quelle: Bundesministerium für Bildung, CC BY 4.0
+    # ===============================================================
+
+    ag_2_4_o1 = Aufgabe(
+        kennung="ag_2_4_o1",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Aus einer großen Gruppe von Jugendlichen und Erwachsenen soll eine Delegation gebildet werden. Dabei gelten die folgenden drei Vorschriften: 1. Die Delegation soll mindestens 8 Mitglieder umfassen. 2. Die Delegation soll höchstens 12 Mitglieder umfassen. 3. In der Delegation sollen mindestens doppelt so viele Jugendliche wie Erwachsene sein. Zwei der drei Vorschriften sind unten stehend jeweils durch eine Ungleichung beschrieben. Dabei wird die Anzahl der Jugendlichen in dieser Delegation mit \(J\) und die Anzahl der Erwachsenen in dieser Delegation mit \(E\) bezeichnet. Kreuzen Sie die beiden zutreffenden Ungleichungen an.",
+        optionen=r'["\\(J + E \\leq 12\\)", "\\(J \\geq 2 \\cdot E\\)", "\\(J + E \\leq 8\\)", "\\(J - 2 \\cdot E < 0\\)", "\\(E \\geq 2 \\cdot J\\)"]',
+        loesung=r'["\\(J + E \\leq 12\\)", "\\(J \\geq 2 \\cdot E\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_o1)
+    
+    
+    # ===============================================================
+    # AG 2.5 | Originalaufgaben aus dem Aufgabenpool (Typ 1)
+    # Quelle: Bundesministerium für Bildung, CC BY 4.0
+    # ===============================================================
+
+    ag_2_5_o1 = Aufgabe(
+        kennung="ag_2_5_o1",
+        typ="lueckentext",
+        aufgabenstellung=r"Eine Teilmenge der Lösungsmenge einer linearen Gleichung wird durch die nachstehende Abbildung dargestellt. Die durch die Gleichung beschriebene Gerade \(g\) verläuft durch die Punkte \(P_1\) und \(P_2\), deren Koordinaten jeweils ganzzahlig sind. Die lineare Gleichung und eine zweite lineare Gleichung bilden ein lineares Gleichungssystem. Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!",
+        bild="ag_2_5_o1.png",
+        optionen=r'{"text": "Hat die zweite lineare Gleichung die Form [[1]], so [[2]].", "luecken": [["\\(2x + y = 1\\)", "\\(x + 2y = 8\\)", "\\(y = 5\\)"], ["hat das Gleichungssystem unendlich viele Lösungen", "ist die Lösungsmenge des Gleichungssystems \\(L = \\{(-2 \\mid 4)\\}\\)", "hat das Gleichungssystem keine Lösung"]]}',
+        loesung=r'["\\(x + 2y = 8\\)", "hat das Gleichungssystem keine Lösung"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_o1)
+
+    ag_2_5_o2 = Aufgabe(
+        kennung="ag_2_5_o2",
+        typ="mc_2aus5",
+        aufgabenstellung=r"An einer Projektwoche nehmen insgesamt 25 Schüler/innen teil. Die Anzahl der Mädchen wird mit \(x\) bezeichnet, die Anzahl der Burschen mit \(y\). Die Mädchen werden in 3-Bett-Zimmern untergebracht, die Burschen in 4-Bett-Zimmern, insgesamt stehen 7 Zimmer zur Verfügung. Die Betten aller 7 Zimmer werden belegt, es bleiben keine leeren Betten übrig. Mithilfe eines Gleichungssystems aus zwei der nachstehenden Gleichungen kann die Anzahl der Mädchen und die Anzahl der Burschen berechnet werden. Kreuzen Sie die beiden zutreffenden Gleichungen an!",
+        optionen=r'["\\(x + y = 7\\)", "\\(x + y = 25\\)", "\\(3 \\cdot x + 4 \\cdot y = 7\\)", "\\(\\frac{x}{3} + \\frac{y}{4} = 7\\)", "\\(\\frac{x}{3} + \\frac{y}{4} = 25\\)"]',
+        loesung=r'["\\(x + y = 25\\)", "\\(\\frac{x}{3} + \\frac{y}{4} = 7\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_o2)
+
+    ag_2_5_o3 = Aufgabe(
+        kennung="ag_2_5_o3",
+        typ="mc_2aus5",
+        aufgabenstellung=r"Für eine Schulsportwoche bucht eine Schule in einem Jugendgästehaus \(x\) Vierbettzimmer und \(y\) Sechsbettzimmer. Alle gebuchten Zimmer werden vollständig belegt. Die Buchung kann durch das nachstehende Gleichungssystem beschrieben werden: \(\text{I}: 4 \cdot x + 6 \cdot y = 56\) und \(\text{II}: x + y = 12\). Kreuzen Sie die beiden zutreffenden Aussagen an.",
+        optionen=r'["Es werden genau 4 Vierbettzimmer und genau 6 Sechsbettzimmer gebucht.", "Es werden weniger Vierbettzimmer als Sechsbettzimmer gebucht.", "Es werden genau 12 Zimmer gebucht.", "Es werden Betten für genau 56 Personen gebucht.", "Es werden genau 10 Zimmer gebucht."]',
+        loesung=r'["Es werden genau 12 Zimmer gebucht.", "Es werden Betten für genau 56 Personen gebucht."]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_o3)
+
+    ag_2_5_o4 = Aufgabe(
+        kennung="ag_2_5_o4",
+        typ="zahleneingabe",
+        aufgabenstellung=r"Wirkt eine Kraft auf einen ruhenden Körper, so wird dieser Körper in Richtung der Kraft beschleunigt. Für den Betrag der Kraft gilt \(F = m \cdot a\), wobei mit \(m\) die Masse und mit \(a\) die Beschleunigung des Körpers bezeichnet wird (\(F\) in Newton (N), \(m\) in kg, \(a\) in m/s²). Auf eine bestimmte ruhende Kugel wirkt eine Kraft von \(F_1 = 5\) N. Dadurch wird diese Kugel mit \(a_1 = 0{,}625\) m/s² beschleunigt. Auf eine zweite ruhende Kugel gleicher Masse soll eine Kraft \(F_2\) so wirken, dass diese Kugel mit \(a_2 = 0{,}5\) m/s² beschleunigt wird. Berechnen Sie \(F_2\) in N.",
+        optionen=None,
+        loesung="4",
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_o4)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
     # ---------------------------------------------------------------
-    # AG 1.1 / Maturamodus
+    # AG 1.1 / Maturamodus/erstellt
     # ---------------------------------------------------------------
 
     ag_1_1_m1 = Aufgabe(
@@ -481,6 +1200,32 @@ with app.app_context():
         grundkompetenzen=[ag_1_1]
     )
     db.session.add(ag_1_1_m11)
+    
+    # --- AG 1.1 | lueckentext -------------------------------------
+
+    ag_1_1_m12 = Aufgabe(
+        kennung="ag_1_1_m12",
+        typ="lueckentext",
+        aufgabenstellung="Vervollständigen Sie die nachstehende Aussage durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.",
+        optionen=r'{"text": "Die Zahl \\(\\sqrt{81}\\) ist eine [[1]] Zahl, die Zahl \\(\\sqrt{8}\\) ist eine [[2]] Zahl.", "luecken": [["natürliche", "irrationale", "komplexe"], ["rationale", "irrationale", "ganze"]]}',
+        loesung=r'["natürliche", "irrationale"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m12)
+
+    ag_1_1_m13 = Aufgabe(
+        kennung="ag_1_1_m13",
+        typ="lueckentext",
+        aufgabenstellung="Vervollständigen Sie die nachstehenden Aussagen durch Ankreuzen der jeweils richtigen Satzteile so, dass korrekte Aussagen entstehen.",
+        optionen=r'{"text": "Die Differenz zweier natürlicher Zahlen ist in jedem Fall eine [[1]] Zahl. Der Quotient zweier ganzer Zahlen mit einem Nenner ungleich null ist in jedem Fall eine [[2]] Zahl.", "luecken": [["natürliche", "ganze", "irrationale"], ["ganze", "rationale", "natürliche"]]}',
+        loesung=r'["ganze", "rationale"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_1]
+    )
+    db.session.add(ag_1_1_m13)
 # ---------------------------------------------------------------
     # AG 1.2 | Maturamodus
     # ---------------------------------------------------------------
@@ -625,6 +1370,32 @@ with app.app_context():
         grundkompetenzen=[ag_1_2]
     )
     db.session.add(ag_1_2_m11)
+    
+    # --- AG 1.2 | lueckentext -------------------------------------
+
+    ag_1_2_m12 = Aufgabe(
+        kennung="ag_1_2_m12",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Der Term \\(\\frac{x + 1}{x - 2}\\) ist für [[1]] nicht definiert, weil an dieser Stelle [[2]].", "luecken": [["\\(x = -1\\)", "\\(x = 2\\)", "\\(x = 0\\)"], ["der Zähler den Wert null annimmt", "der Term negativ wird", "der Nenner den Wert null annimmt"]]}',
+        loesung=r'["\\(x = 2\\)", "der Nenner den Wert null annimmt"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m12)
+
+    ag_1_2_m13 = Aufgabe(
+        kennung="ag_1_2_m13",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Text durch Ankreuzen der jeweils zutreffenden Satzteile so, dass richtige Aussagen entstehen.",
+        optionen=r'{"text": "Multipliziert man beide Seiten einer Gleichung [[1]], so entsteht in jedem Fall eine äquivalente Gleichung. Quadriert man dagegen beide Seiten, so kann [[2]].", "luecken": [["mit \\(0\\)", "mit \\(3\\)", "mit \\(x\\)"], ["die Lösungsmenge unverändert bleiben", "eine Scheinlösung entstehen", "der Grad der Gleichung sinken"]]}',
+        loesung=r'["mit \\(3\\)", "eine Scheinlösung entstehen"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_1_2]
+    )
+    db.session.add(ag_1_2_m13)
     # ---------------------------------------------------------------
     # AG 2.1 | Maturamodus
     # ---------------------------------------------------------------
@@ -769,6 +1540,32 @@ with app.app_context():
         grundkompetenzen=[ag_2_1]
     )
     db.session.add(ag_2_1_m11)
+    
+    # --- AG 2.1 | lueckentext -------------------------------------
+
+    ag_2_1_m12 = Aufgabe(
+        kennung="ag_2_1_m12",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Text durch Ankreuzen der jeweils zutreffenden Satzteile so, dass richtige Aussagen entstehen.",
+        optionen=r'{"text": "Ein Preis \\(p\\) wird um \\(20\\ \\%\\) erhöht. Der neue Preis wird durch den Term [[1]] beschrieben. Wird dieser neue Preis anschließend wieder um \\(20\\ \\%\\) gesenkt, so ist das Ergebnis [[2]] der ursprüngliche Preis \\(p\\).", "luecken": [["\\(0{,}8 \\cdot p\\)", "\\(p + 20\\)", "\\(1{,}2 \\cdot p\\)"], ["kleiner als", "gleich groß wie", "größer als"]]}',
+        loesung=r'["\\(1{,}2 \\cdot p\\)", "kleiner als"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m12)
+
+    ag_2_1_m13 = Aufgabe(
+        kennung="ag_2_1_m13",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Text durch Ankreuzen der jeweils zutreffenden Satzteile so, dass richtige Aussagen entstehen.",
+        optionen=r'{"text": "Für den Flächeninhalt \\(A\\) eines Trapezes gilt \\(A = \\frac{a + c}{2} \\cdot h\\). Löst man diese Formel nach \\(h\\) auf, so erhält man [[1]]. Verdoppelt man \\(h\\) bei gleichbleibenden Werten von \\(a\\) und \\(c\\), so [[2]] der Flächeninhalt.", "luecken": [["\\(h = \\frac{2 \\cdot A}{a + c}\\)", "\\(h = \\frac{A}{2 \\cdot (a + c)}\\)", "\\(h = 2 \\cdot A \\cdot (a + c)\\)"], ["halbiert sich", "verdoppelt sich", "bleibt gleich"]]}',
+        loesung=r'["\\(h = \\frac{2 \\cdot A}{a + c}\\)", "verdoppelt sich"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_1]
+    )
+    db.session.add(ag_2_1_m13)
 # ---------------------------------------------------------------
     # AG 2.2 | Maturamodus
     # ---------------------------------------------------------------
@@ -913,6 +1710,32 @@ with app.app_context():
         grundkompetenzen=[ag_2_2]
     )
     db.session.add(ag_2_2_m11)
+    
+        # --- AG 2.2 | lueckentext -------------------------------------
+
+    ag_2_2_m12 = Aufgabe(
+        kennung="ag_2_2_m12",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Gegeben ist die Gleichung \\(a \\cdot x + 3 = 3\\) in \\(x \\in \\mathbb{R}\\) mit dem Parameter \\(a \\in \\mathbb{R}\\). Wenn [[1]] ist, dann hat die Gleichung [[2]].", "luecken": [["\\(a > 0\\)", "\\(a = 0\\)", "\\(a < 0\\)"], ["keine Lösung", "genau eine Lösung", "unendlich viele Lösungen"]]}',
+        loesung=r'["\\(a = 0\\)", "unendlich viele Lösungen"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m12)
+
+    ag_2_2_m13 = Aufgabe(
+        kennung="ag_2_2_m13",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Gegeben ist die Gleichung \\(a \\cdot x = 7\\) in \\(x \\in \\mathbb{R}\\) mit dem Parameter \\(a \\in \\mathbb{R}\\). Wenn [[1]] ist, dann hat die Gleichung [[2]].", "luecken": [["\\(a = 7\\)", "\\(a = 1\\)", "\\(a = 0\\)"], ["keine Lösung", "genau eine Lösung", "unendlich viele Lösungen"]]}',
+        loesung=r'["\\(a = 0\\)", "keine Lösung"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_2]
+    )
+    db.session.add(ag_2_2_m13)
     # ---------------------------------------------------------------
     # AG 2.3 | Maturamodus
     # ---------------------------------------------------------------
@@ -1059,6 +1882,32 @@ with app.app_context():
         grundkompetenzen=[ag_2_3]
     )
     db.session.add(ag_2_3_m11)
+    
+        # --- AG 2.3 | lueckentext -------------------------------------
+
+    ag_2_3_m12 = Aufgabe(
+        kennung="ag_2_3_m12",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Eine quadratische Gleichung der Form \\(a \\cdot x^2 + b \\cdot x + c = 0\\) mit [[1]] hat in jedem Fall [[2]].", "luecken": [["\\(a > 0\\) und \\(c > 0\\)", "\\(a < 0\\) und \\(c > 0\\)", "\\(a < 0\\) und \\(c < 0\\)"], ["genau eine reelle Lösung", "keine reelle Lösung", "zwei verschiedene reelle Lösungen"]]}',
+        loesung=r'["\\(a < 0\\) und \\(c > 0\\)", "zwei verschiedene reelle Lösungen"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m12)
+
+    ag_2_3_m13 = Aufgabe(
+        kennung="ag_2_3_m13",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Die quadratische Gleichung \\(x^2 + p \\cdot x + q = 0\\) mit \\(p, q \\in \\mathbb{R}\\) hat genau dann [[1]], wenn [[2]] gilt.", "luecken": [["genau eine reelle Lösung", "zwei verschiedene reelle Lösungen", "keine reelle Lösung"], ["\\(p^2 - 4 \\cdot q > 0\\)", "\\(p^2 - 4 \\cdot q < 0\\)", "\\(p^2 - 4 \\cdot q = 0\\)"]]}',
+        loesung=r'["genau eine reelle Lösung", "\\(p^2 - 4 \\cdot q = 0\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_3]
+    )
+    db.session.add(ag_2_3_m13)
     # ---------------------------------------------------------------
     # AG 2.4 | Maturamodus
     # ---------------------------------------------------------------
@@ -1203,6 +2052,32 @@ with app.app_context():
         grundkompetenzen=[ag_2_4]
     )
     db.session.add(ag_2_4_m11)
+    
+        # --- AG 2.4 | lueckentext -------------------------------------
+
+    ag_2_4_m12 = Aufgabe(
+        kennung="ag_2_4_m12",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Text durch Ankreuzen der jeweils zutreffenden Satzteile so, dass richtige Aussagen entstehen.",
+        optionen=r'{"text": "Gegeben ist die Ungleichung \\(-4 \\cdot x > 12\\). Dividiert man beide Seiten durch \\(-4\\), so [[1]]. Die Lösungsmenge dieser Ungleichung ist daher [[2]].", "luecken": [["bleibt das Ungleichungszeichen erhalten", "dreht sich das Ungleichungszeichen um", "entfällt das Ungleichungszeichen"], ["\\(]-3; +\\infty[\\)", "\\(]-\\infty; -3]\\)", "\\(]-\\infty; -3[\\)"]]}',
+        loesung=r'["dreht sich das Ungleichungszeichen um", "\\(]-\\infty; -3[\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m12)
+
+    ag_2_4_m13 = Aufgabe(
+        kennung="ag_2_4_m13",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Gegeben ist die Ungleichung \\(a \\cdot x < 6\\) in \\(x \\in \\mathbb{R}\\) mit dem Parameter \\(a \\in \\mathbb{R}\\). Wenn [[1]] ist, dann ist die Lösungsmenge [[2]].", "luecken": [["\\(a = 0\\)", "\\(a > 0\\)", "\\(a < 0\\)"], ["die leere Menge", "\\(\\mathbb{R}\\)", "\\(]-\\infty; 6[\\)"]]}',
+        loesung=r'["\\(a = 0\\)", "\\(\\mathbb{R}\\)"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_4]
+    )
+    db.session.add(ag_2_4_m13)
     # ---------------------------------------------------------------
     # AG 2.5 | Maturamodus
     # ---------------------------------------------------------------
@@ -1349,8 +2224,33 @@ with app.app_context():
     )
     db.session.add(ag_2_5_m11)
     
+    # --- AG 2.5 | lueckentext -------------------------------------
+
+    ag_2_5_m12 = Aufgabe(
+        kennung="ag_2_5_m12",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Ein lineares Gleichungssystem in zwei Variablen hat genau dann [[1]], wenn die beiden zugehörigen Geraden [[2]].", "luecken": [["genau eine Lösung", "unendlich viele Lösungen", "keine Lösung"], ["einander in genau einem Punkt schneiden", "identisch sind", "parallel und voneinander verschieden sind"]]}',
+        loesung=r'["keine Lösung", "parallel und voneinander verschieden sind"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m12)
+
+    ag_2_5_m13 = Aufgabe(
+        kennung="ag_2_5_m13",
+        typ="lueckentext",
+        aufgabenstellung="Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.",
+        optionen=r'{"text": "Gegeben ist das Gleichungssystem \\(\\text{I}: 2 \\cdot x + y = 5\\) und \\(\\text{II}: 4 \\cdot x + 2 \\cdot y = c\\) mit \\(c \\in \\mathbb{R}\\). Wenn [[1]] ist, dann hat dieses Gleichungssystem [[2]].", "luecken": [["\\(c = 5\\)", "\\(c = 10\\)", "\\(c = 0\\)"], ["keine Lösung", "genau eine Lösung", "unendlich viele Lösungen"]]}',
+        loesung=r'["\\(c = 10\\)", "unendlich viele Lösungen"]',
+        loesungsweg="Platzhalter - Lösungsweg folgt",
+        ist_basics=False,
+        grundkompetenzen=[ag_2_5]
+    )
+    db.session.add(ag_2_5_m13)
     
-    
+
     
     
     db.session.commit()

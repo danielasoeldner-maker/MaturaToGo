@@ -1,5 +1,6 @@
 import json
 import random
+import re
 
 from flask import Flask, render_template, url_for, request, flash, redirect, jsonify
 from flask_sqlalchemy import SQLAlchemy
@@ -25,7 +26,12 @@ app.config['SECRET_KEY'] = '65hevhFgz657hfvgfhv'  # Für Flash-Meldungen und Ses
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 
-
+class Lernstand(db.Model):
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), primary_key=True)
+    aufgabe_id = db.Column(db.Integer, db.ForeignKey('aufgabe.id'), primary_key=True)
+    richtig_in_folge = db.Column(db.Integer, default=0)
+    abgehakt = db.Column(db.Boolean, default=False)
+    
 class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(50), unique=True, nullable=False)
@@ -112,7 +118,36 @@ with app.app_context():
     db.create_all()
 
 
+def beherrschung_abgehakt(user):
+    """Pro GK: Fortschritt in %. Abgehakt = voll, einmal richtig = halb."""
+    ergebnis = {}
 
+    alle_gks = Grundkompetenz.query.all()
+    for gk in alle_gks:
+        aufgaben = Aufgabe.query.filter(
+            Aufgabe.grundkompetenzen.any(code=gk.code),
+            Aufgabe.ist_basics == False
+        ).all()
+
+        if not aufgaben:
+            continue
+
+        gesamt = len(aufgaben)
+        punkte = 0.0
+        for aufgabe in aufgaben:
+            lernstand = Lernstand.query.filter_by(
+                user_id=user.id, aufgabe_id=aufgabe.id
+            ).first()
+            if lernstand:
+                if lernstand.abgehakt:
+                    punkte += 1.0          # 2x richtig → voll
+                elif lernstand.richtig_in_folge == 1:
+                    punkte += 0.5          # 1x richtig → halb
+
+        prozent = round(punkte / gesamt * 100)
+        ergebnis[gk.code] = prozent
+
+    return ergebnis
 
 def beherrschung_alle(user):
     ergebnisse = (
@@ -134,8 +169,54 @@ def beherrschung_alle(user):
         beherrschung[gk_code] = prozent
     return beherrschung
 
+def naechste_aufgabe(user, aufgaben, letzte_id=None):
+    nie_gesehen = []
+    falsch = []
+    einmal_richtig = []
+
+    for aufgabe in aufgaben:
+        lernstand = Lernstand.query.filter_by(
+            user_id=user.id, aufgabe_id=aufgabe.id
+        ).first()
+
+        if lernstand is None:
+            nie_gesehen.append(aufgabe)
+        elif lernstand.abgehakt:
+            continue
+        elif lernstand.richtig_in_folge == 0:
+            falsch.append(aufgabe)
+        else:
+            einmal_richtig.append(aufgabe)
+
+    for topf in (nie_gesehen, falsch, einmal_richtig):
+        if topf:
+            auswahl = [a for a in topf if a.id != letzte_id]
+            if not auswahl:
+                auswahl = topf
+            return random.choice(auswahl)
+
+    return None
 
 
+def naechste_aufgabe_random(user, aufgaben, letzte_id=None):
+    # nur nicht-abgehakte Aufgaben
+    offen = []
+    for aufgabe in aufgaben:
+        lernstand = Lernstand.query.filter_by(
+            user_id=user.id, aufgabe_id=aufgabe.id
+        ).first()
+        if lernstand is None or not lernstand.abgehakt:
+            offen.append(aufgabe)
+
+    if not offen:
+        return None                     # alles abgehakt → fertig
+
+    # nicht dieselbe zweimal (außer nur eine übrig)
+    auswahl = [a for a in offen if a.id != letzte_id]
+    if not auswahl:
+        auswahl = offen
+
+    return random.choice(auswahl)
 
 
 @app.route("/")
@@ -187,7 +268,8 @@ def register():
         neuer_user = User(username=benutzername, email=email, password_hash=passwort_hash)
         db.session.add(neuer_user)
         db.session.commit()
-        flash("Registrierung erfolgreich!", "success")
+        login_user(neuer_user)                    # ← direkt einloggen
+        return redirect(url_for("estart"))        # ← direkt zur Startseite
     return render_template("register.html")
 
 
@@ -216,14 +298,32 @@ def ebasicmodus():
 @app.route("/ematuramodus")
 @login_required
 def ematuramodus():
+    letzte_id = request.args.get("letzte", type=int)      # ← aus URL: ?letzte=42
+
     alle_aufgaben = Aufgabe.query.filter_by(ist_basics=False).all()
     if not alle_aufgaben:
         flash("Momentan sind keine Aufgaben verfügbar.")
         return redirect(url_for("estart"))
 
-    aufgabe = random.choice(alle_aufgaben)
+    aufgabe = naechste_aufgabe(current_user, alle_aufgaben, letzte_id=letzte_id)   # ← mitgeben
+
+    if aufgabe is None:
+        flash("Super! Du hast alle Aufgaben abgeschlossen! 🎉")
+        return redirect(url_for("estart"))
+
     daten = json.loads(aufgabe.optionen) if aufgabe.optionen else None
-    return render_template("eingeloggt/ematuramodus.html", aufgabe=aufgabe, daten=daten)
+    if daten is not None and isinstance(daten, list):
+        random.shuffle(daten)
+
+    teile = None
+    luecken = None
+    if aufgabe.typ == "lueckentext":
+        teile = re.split(r'\[\[\d+\]\]', daten["text"])
+        luecken = daten["luecken"]
+
+    return render_template("eingeloggt/ematuramodus.html",
+                           aufgabe=aufgabe, daten=daten,
+                           teile=teile, luecken=luecken)
 
 @app.route("/logout")
 def logout():
@@ -257,14 +357,38 @@ def antwort_speichern():
     aufgabe_id = daten["aufgabe_id"]
     war_richtig = daten["war_richtig"]
 
+    # 1. Antwort in Historie speichern (wie bisher)
     neue_antwort = Beantwortet(
         user_id=current_user.id,
         aufgabe_id=aufgabe_id,
         war_richtig=war_richtig
     )
     db.session.add(neue_antwort)
-    db.session.commit()
 
+    # 2. Lernstand suchen oder neu anlegen
+    lernstand = Lernstand.query.filter_by(
+        user_id=current_user.id,
+        aufgabe_id=aufgabe_id
+    ).first()
+
+    if lernstand is None:
+        lernstand = Lernstand(
+            user_id=current_user.id,
+            aufgabe_id=aufgabe_id,
+            richtig_in_folge=0,
+            abgehakt=False
+        )
+        db.session.add(lernstand)
+
+    # 3. Lernstand aktualisieren
+    if war_richtig:
+        lernstand.richtig_in_folge += 1
+        if lernstand.richtig_in_folge >= 2:
+            lernstand.abgehakt = True
+    else:
+        lernstand.richtig_in_folge = 0
+
+    db.session.commit()
     return jsonify({"war_richtig": war_richtig})
 
 @app.context_processor
@@ -283,6 +407,8 @@ def egkuebersicht():
 @app.route("/egkmodus/<gk_code>")
 @login_required
 def egkmodus(gk_code):
+    letzte_id = request.args.get("letzte", type=int)      # ← aus URL
+
     aufgaben = Aufgabe.query.filter(
         Aufgabe.grundkompetenzen.any(code=gk_code),
         Aufgabe.ist_basics == False
@@ -292,11 +418,25 @@ def egkmodus(gk_code):
         flash(f"Zu {gk_code} gibt es noch keine Matura-Aufgaben.")
         return redirect(url_for("egkuebersicht"))
 
-    aufgabe = random.choice(aufgaben)
+    aufgabe = naechste_aufgabe_random(current_user, aufgaben, letzte_id=letzte_id)   # ← random-Version
+
+    if aufgabe is None:
+        flash(f"Du hast alle Aufgaben zu {gk_code} abgeschlossen!")
+        return redirect(url_for("egkuebersicht"))
+
     daten = json.loads(aufgabe.optionen) if aufgabe.optionen else None
+    if daten is not None and isinstance(daten, list):
+        random.shuffle(daten)
+
+    teile = None
+    luecken = None
+    if aufgabe.typ == "lueckentext":
+        teile = re.split(r'\[\[\d+\]\]', daten["text"])
+        luecken = daten["luecken"]
 
     return render_template("eingeloggt/egkmodus.html",
-                           aufgabe=aufgabe, daten=daten, gk_code=gk_code)
+                           aufgabe=aufgabe, daten=daten, gk_code=gk_code,
+                           teile=teile, luecken=luecken)
     
 @app.route("/ezuordnung/<kennung>")
 @login_required
@@ -310,3 +450,12 @@ def ezuordnung(kennung):
 def ezahl(kennung):
     aufgabe = Aufgabe.query.filter_by(kennung=kennung).first()
     return render_template("eingeloggt/ezahl.html", aufgabe=aufgabe)
+
+@app.route("/eluecke/<kennung>")
+@login_required
+def eluecke(kennung):
+    aufgabe = Aufgabe.query.filter_by(kennung=kennung).first()
+    daten = json.loads(aufgabe.optionen)
+    teile = re.split(r'\[\[\d+\]\]', daten["text"])
+    return render_template("eingeloggt/eluecke.html",
+                           aufgabe=aufgabe, teile=teile, luecken=daten["luecken"])

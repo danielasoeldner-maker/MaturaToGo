@@ -17,8 +17,8 @@
           und dann ein Beispiel.
         </p>
         <div class="button-bereich">
-          <a href="basicmodus.html" class="btn">mehr erfahren </a>
-          <a href="register.html" class="btn">Starten</a>
+          <a href="{{url_for('basicmodus')}}" class="btn">mehr erfahren </a>
+          <a href="{{url_for('register')}}" class="btn">Starten</a>
         </div>
       </div>
       <br /><br />
@@ -32,13 +32,10 @@
           <strong>Aufgabenpool</strong> verwendet.
         </p>
         <div class="button-bereich">
-          <a href="maturamodus.html" class="btn">mehr erfahren</a>
-          <a href="register.html" class="btn">Starten</a>
+          <a href="{{url_for('maturamodus')}}" class="btn">mehr erfahren</a>
+          <a href="{{url_for('register')}}" class="btn">Starten</a>
         </div>
       </div>
     </main>
-    <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
-    <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
-    <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
 
 {% endblock %}
