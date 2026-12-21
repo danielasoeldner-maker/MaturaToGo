@@ -1,6 +1,7 @@
 import json
 import random
 import re
+import os
 
 from flask import Flask, render_template, url_for, request, flash, redirect, jsonify
 from flask_sqlalchemy import SQLAlchemy
@@ -22,7 +23,7 @@ app = Flask(__name__)
 
 app.config['REMEMBER_COOKIE_DURATION'] = timedelta(days=30)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///maturatogo.db'
-app.config['SECRET_KEY'] = '65hevhFgz657hfvgfhv'  # Für Flash-Meldungen und Sessions
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-key-nur-lokal')  # Für Flash-Meldungen und Sessions
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 
